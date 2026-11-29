@@ -1,0 +1,292 @@
+{
+  "site": {
+    "tagline": "Village de ski dans les Alpes",
+    "description": "Steinbach – un village de ski paisible à 1450 m d’altitude. Pistes, lacs de montagne et excursions, panoramas à 360°, images et actualités du village.",
+    "hero": {
+      "eyebrow": "1450 m d’altitude · Alpes",
+      "title": "Pierre, eau, bois. Et beaucoup de neige.",
+      "text": "Un village qui se passe d’explications. De larges pistes le matin, des lacs de montagne paisibles l’après-midi et de la lumière dans les maisons en bois le soir.",
+      "slides": [
+        {
+          "alt": "Village alpin avec église devant des montagnes boisées"
+        },
+        {
+          "alt": "Skieurs descendant une piste enneigée au soleil"
+        },
+        {
+          "alt": "Montagnes enneigées se reflétant dans un lac de montagne calme"
+        },
+        {
+          "alt": "Maisons illuminées d’un village le soir"
+        },
+        {
+          "alt": "Vue aérienne d’un terrain de football entre rochers et mer"
+        }
+      ]
+    },
+    "facts": [
+      {
+        "label": "Domaine skiable"
+      },
+      {
+        "label": "Pistes"
+      },
+      {
+        "label": "Remontées"
+      },
+      {
+        "value": "déc.–avr.",
+        "label": "Saison d’hiver"
+      }
+    ],
+    "intro": {
+      "title": "Bienvenue à Steinbach",
+      "text": "Steinbach se trouve au bout d’une vallée paisible, entouré de sommets de plus de 3000 mètres. En hiver, les remontées partent directement du village vers le domaine skiable ; en été, des sentiers mènent d’ici vers des lacs de montagne, des gorges et des alpages. Tout est accessible à pied – la voiture reste au parking.",
+      "weatherTitle": "Météo à Steinbach"
+    },
+    "contact": {
+      "organisation": "Office du tourisme de Steinbach",
+      "country": "Suisse",
+      "hours": [
+        "Lun–ven : 08:30–12:00, 13:30–18:00",
+        "Sam : 09:00–12:00",
+        "De décembre à avril aussi le dim : 09:00–12:00"
+      ]
+    },
+    "arrival": [
+      {
+        "title": "En train & bus",
+        "text": "Toutes les heures en car postal depuis la gare de la vallée, environ 25 minutes de trajet. L’arrêt se trouve directement sur la place du village."
+      },
+      {
+        "title": "En voiture",
+        "text": "Par la route de la vallée jusqu’à l’entrée du village. Parking de 300 places ; en hiver, prévoir des chaînes à neige."
+      },
+      {
+        "title": "Au village",
+        "text": "Steinbach est sans voitures. Le bus du village et le skibus circulent gratuitement toutes les 15 minutes."
+      }
+    ],
+    "village": {
+      "title": "Vie du village & traditions",
+      "text": "Ici, tout le monde se connaît. Le dimanche, les cloches sonnent, le samedi, le FC joue sur le terrain au bord du ruisseau – et pendant l’Avent, tout le village chante avec l’accordéon sur la place.",
+      "items": [
+        {
+          "title": "L’église",
+          "text": "Le cœur du village depuis plus de 300 ans.",
+          "alt": "Église blanche en bois avec un haut clocher dans la neige"
+        },
+        {
+          "title": "Chants de Noël",
+          "text": "Accordéon, vin chaud et chansons que tout le monde connaît.",
+          "alt": "Homme jouant de l’accordéon"
+        },
+        {
+          "title": "FC Steinbach",
+          "text": "Le terrain au bord du ruisseau – avec la plus belle vue du championnat.",
+          "alt": "Prairie verte devant des montagnes boisées sous les nuages"
+        },
+        {
+          "title": "Marché de l’Avent",
+          "text": "Stands en bois, lueur des bougies et punch sur la place du village.",
+          "alt": "Stand en bois avec des lumières de Noël le soir"
+        },
+        {
+          "title": "Vieilles maisons en bois",
+          "text": "Construites à la main, habitées depuis des générations.",
+          "alt": "Cabane en bois dans un paysage enneigé"
+        },
+        {
+          "title": "Fanfare",
+          "text": "Répétitions le vendredi – les auditeurs sont les bienvenus.",
+          "alt": "Musicien jouant de l’accordéon"
+        }
+      ]
+    },
+    "map": {
+      "tiles": [
+        {
+          "attribution": "Images satellite © <a href=\"https://www.esri.com\">Esri</a>, Maxar, Earthstar Geographics, GIS User Community"
+        },
+        {
+          "attribution": "Images satellite © <a href=\"https://www.esri.com\">Esri</a>, Maxar, Earthstar Geographics, GIS User Community"
+        }
+      ]
+    }
+  },
+  "media": {
+    "panoramas": [
+      {
+        "title": "Hiver",
+        "text": "Sapins enneigés, lac de montagne gelé et lumière dans les maisons en bois."
+      },
+      {
+        "title": "Printemps",
+        "text": "Arbres en fleurs, prairies fleuries et neige seulement sur les sommets."
+      },
+      {
+        "title": "Été",
+        "text": "Vert intense, eau claire pour se baigner et longues soirées au bord du lac."
+      },
+      {
+        "title": "Automne",
+        "text": "Mélèzes dorés, lumière chaude et premières neiges sur les sommets."
+      }
+    ],
+    "gallery": [
+      {
+        "alt": "Église devant une montagne enneigée",
+        "caption": "L’église en hiver"
+      },
+      {
+        "alt": "Village enneigé dans une forêt givrée devant les montagnes",
+        "caption": "Givre sur le village"
+      },
+      {
+        "alt": "Skieurs sur un télésiège au soleil",
+        "caption": "En télésiège vers les sommets"
+      },
+      {
+        "alt": "Stand en bois avec des lumières de Noël le soir",
+        "caption": "Marché de l’Avent sur la place"
+      },
+      {
+        "alt": "Cabane en bois dans un paysage enneigé",
+        "caption": "Bois, neige et silence"
+      },
+      {
+        "alt": "Lac de montagne reflétant des sommets enneigés sous un ciel bleu",
+        "caption": "Le lac de montagne"
+      },
+      {
+        "alt": "Musicien jouant de l’accordéon",
+        "caption": "La musique en fait partie"
+      },
+      {
+        "alt": "Personnes sur une piste de ski ensoleillée",
+        "caption": "Journée sur les pistes"
+      },
+      {
+        "alt": "Marché de Noël avec des lumières et beaucoup de monde",
+        "caption": "Lumières de l’Avent"
+      },
+      {
+        "alt": "Randonneurs sur un chemin au bord d’un lac de montagne",
+        "caption": "Randonnée au bord de l’eau"
+      },
+      {
+        "alt": "Vue aérienne d’un terrain de football entre rochers et mer",
+        "caption": "Football avec vue"
+      },
+      {
+        "alt": "Village alpin avec église devant des montagnes boisées",
+        "caption": "Le village dans la vallée"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Une journée d’hiver à Steinbach",
+        "text": "De la première remontée au coucher du soleil sur la terrasse."
+      },
+      {
+        "title": "Lac de montagne & gorge",
+        "text": "Les plus beaux chemins autour du village."
+      },
+      {
+        "title": "Les pistes vues d’en haut",
+        "text": "Vol de drone au-dessus du domaine skiable."
+      }
+    ],
+    "places": [
+      {
+        "title": "Lac de montagne",
+        "distance": "20 min à pied",
+        "kind": "Eau",
+        "text": "Un lac limpide sous le sommet. Gelé en hiver et idéal pour une promenade, parfait pour la baignade en été."
+      },
+      {
+        "title": "Gorge de pierre",
+        "distance": "45 min à pied",
+        "kind": "Pierre",
+        "text": "Une passerelle sécurisée traverse l’étroite gorge rocheuse – avec des cascades et, en hiver, des stalactites de glace."
+      },
+      {
+        "title": "Vieil alpage",
+        "distance": "1 h de randonnée hivernale",
+        "kind": "Bois",
+        "text": "Une cabane en bois du XVIIIe siècle avec fromage d’alpage, soupe et vue sur la vallée."
+      },
+      {
+        "title": "Sommet panoramique",
+        "distance": "15 min en téléphérique",
+        "kind": "Métal",
+        "text": "Le pont suspendu en acier à 2600 m offre une vue sur 40 sommets de plus de quatre mille mètres."
+      }
+    ]
+  },
+  "map": {
+    "Seeweg zum Bergsee": {
+      "name": "Sentier du lac de montagne",
+      "description": "Boucle facile jusqu’au lac de montagne avec un foyer sur la rive. Damé aussi en hiver.",
+      "duration": "1 h 15 min"
+    },
+    "Panoramaweg zur Alten Alp": {
+      "name": "Sentier panoramique vers le Vieil alpage",
+      "description": "Sentier offrant de belles vues par la terrasse ensoleillée jusqu’au Vieil alpage. Restauration possible.",
+      "duration": "3 h"
+    },
+    "Schluchtweg": {
+      "name": "Sentier de la gorge",
+      "description": "Descente à travers la forêt jusqu’à la gorge de pierre, puis suite sur la passerelle sécurisée.",
+      "duration": "1 h (aller simple)"
+    },
+    "Bachrunde": {
+      "name": "Boucle du ruisseau",
+      "description": "Boucle de course plate et éclairée le long du ruisseau. Idéale le matin.",
+      "duration": "30 min"
+    },
+    "Waldlauf": {
+      "name": "Course en forêt",
+      "description": "Sol forestier souple, légères montées, beaucoup d’ombre en été.",
+      "duration": "50 min"
+    },
+    "Talrunde": {
+      "name": "Boucle de la vallée",
+      "description": "Boucle asphaltée à travers la vallée, peu de circulation. Pour vélos électriques et vélos de route.",
+      "duration": "1 h 15 min"
+    },
+    "Bike zur Alten Alp": {
+      "name": "À vélo vers le Vieil alpage",
+      "description": "Chemin de gravier avec 450 mètres de dénivelé. VTT ou VTT électrique recommandé.",
+      "duration": "1 h (montée)"
+    },
+    "Aussichtspunkt Hängebrücke": {
+      "name": "Point de vue du pont suspendu",
+      "description": "Pont suspendu en acier à 2600 m – vue sur 40 sommets. Accessible en téléphérique."
+    },
+    "Bergsee": {
+      "name": "Lac de montagne",
+      "description": "Lac de montagne limpide, gelé en hiver. Foyer et bancs en bois sur la rive."
+    },
+    "Steinschlucht": {
+      "name": "Gorge de pierre",
+      "description": "Gorge rocheuse étroite avec des cascades et, en hiver, des stalactites de glace."
+    },
+    "Alte Alp": {
+      "name": "Vieil alpage",
+      "description": "Cabane en bois du XVIIIe siècle avec fromage d’alpage et soupe."
+    },
+    "Dorfkirche": {
+      "name": "Église du village",
+      "description": "Église baroque au centre du village. Ouverte tous les jours."
+    },
+    "Sonnenbank am Waldrand": {
+      "name": "Banc ensoleillé à l’orée du bois",
+      "description": "Le plus beau banc du village : soleil du soir et vue sur toute la vallée."
+    },
+    "Fussballplatz FC Steinbach": {
+      "name": "Terrain de football du FC Steinbach",
+      "description": "Le terrain au bord du ruisseau. Matchs à domicile le samedi à 16 h en été."
+    }
+  }
+}

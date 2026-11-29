@@ -33,7 +33,8 @@
 │   ├── site.json                                   #   Dorfname, Koordinaten, Karussell-Bilder, Texte, Dorfleben, Kontakt, Karten-Einstellungen
 │   ├── media.json                                  #   360°-Panoramen (4 Jahreszeiten), Galerie, Videos, Ausflugsziele
 │   ├── karte.geojson                               #   Routen (Wandern, Laufen, Velo) + Aussichtspunkte → "npm run karte" aus Google My Maps
-│   ├── articles/                                   #   Blog-Artikel als Markdown (.md) – erscheinen sofort online
+│   ├── articles/                                   #   Blog-Artikel als Markdown (.md) – Übersetzungen: gleicher Name + .en.md, .zh.md …
+│   ├── translations/                               #   Übersetzte Inhalte je Sprache: bs, en, zh, ru, es, fr, it (.json)
 │   └── fotos/                                      #   Eigene Original-Fotos (galerie/, orte/, blog/) → "npm run bilder"
 │
 ├── docs/                                           # Dokumentation
@@ -45,7 +46,8 @@
 ├── main                                            # QUELLCODE DER WEBSITE (Node.js)
 │   ├── server.js                                   #   Einstiegspunkt – startet die Website ("npm start")
 │   ├── package.json                                #   Node.js-Pakete und Befehle
-│   ├── src/                                        #   Server: Seiten-Vorlagen, Inhalte, Karte, Wetter, KML-Import
+│   ├── src/                                        #   Server: Seiten-Vorlagen, Inhalte, Sprachen (i18n.js), Karte, Wetter, KML-Import
+│   ├── locales/                                    #   Oberflächentexte in 8 Sprachen (Menü, Knöpfe, Wetter …)
 │   ├── public/                                     #   Ausgelieferte Dateien: CSS, JavaScript, Bilder, Panoramen, audio/ (Naturklänge)
 │   └── scripts/                                    #   Hilfsskripte: Karte importieren, Fotos umwandeln, 360° rendern, Naturklänge erzeugen
 │
@@ -82,6 +84,9 @@
 | Texte, Kontakt, Öffnungszeiten ändern | `data/site.json` |
 | Bilder, Videos, Panoramen, Ausflugsziele ändern | `data/media.json` |
 | Einen Blog-Artikel schreiben | neue `.md`-Datei in `data/articles/` |
+| Einen Artikel übersetzen | gleiche Datei mit Sprachkürzel, z. B. `…-saisonstart.fr.md` |
+| Inhalte übersetzen | `data/translations/<sprache>.json` |
+| Menü-/Knopftexte einer Sprache | `main/locales/<sprache>.json` |
 | Eigene Fotos einbauen | `data/fotos/…` → in `main/` `npm run bilder` |
 | Naturklang eines Bildes ändern | `data/site.json` → `hero.slides[…].sound` / `soundLabel` |
 | Dorfleben-Einträge | `data/site.json` → `village.items` (Startseite zeigt 3, `/dorfleben` alle) |

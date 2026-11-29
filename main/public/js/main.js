@@ -4,6 +4,18 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- Sprache: Texte kommen vom Server (<script id="i18n">) ---------- */
+const I18N = (() => {
+  try {
+    return JSON.parse(document.getElementById('i18n')?.textContent || '{}');
+  } catch {
+    return {};
+  }
+})();
+const LOCALE = I18N.locale || 'de-CH';
+const t = (key, vars = {}) => String(I18N.s?.[key] ?? key).replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? String(vars[k]) : m));
+const num = (n) => String(n).replace('.', I18N.dec || ',');
+
 /* ---------- Navigation ---------- */
 function initNav() {
   const header = $('[data-header]');
@@ -11,19 +23,29 @@ function initNav() {
   const nav = $('[data-nav]');
   if (!header || !toggle || !nav) return;
 
+  const lang = $('[data-lang]', header);
   const setOpen = (open) => {
     nav.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
+    if (open && lang) lang.open = false; // nie Menü und Sprachauswahl gleichzeitig offen
   };
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  lang?.addEventListener('toggle', () => {
+    if (lang.open && nav.classList.contains('is-open')) setOpen(false);
+  });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+    if (e.key !== 'Escape') return;
+    if (lang?.open) {
+      lang.open = false;
+      $('summary', lang).focus();
+    } else if (nav.classList.contains('is-open')) {
       setOpen(false);
       toggle.focus();
     }
   });
   document.addEventListener('click', (e) => {
     if (nav.classList.contains('is-open') && !header.contains(e.target)) setOpen(false);
+    if (lang?.open && !lang.contains(e.target)) lang.open = false;
   });
 
   const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
@@ -83,24 +105,27 @@ function initPanoramas() {
           showFullscreenCtrl: true,
           mouseZoom: 'fullscreenonly', // Seite scrollt normal weiter
           strings: {
-            loadButtonLabel: 'Panorama laden',
-            loadingLabel: 'Wird geladen …',
+            loadButtonLabel: t('js.panoLoad'),
+            loadingLabel: t('js.panoLoading'),
             bylineLabel: '',
-            noPanoramaError: 'Kein Panorama angegeben.',
-            fileAccessError: 'Die Datei konnte nicht geladen werden.',
-            malformedURLError: 'Fehlerhafte Adresse.',
-            iOS8WebGLError: 'WebGL wird nicht unterstützt.',
-            genericWebGLError: 'Ihr Browser unterstützt kein WebGL.',
-            textureSizeError: 'Das Bild ist zu gross für dieses Gerät.',
-            unknownError: 'Unbekannter Fehler.',
+            noPanoramaError: t('js.panoNoImage'),
+            fileAccessError: t('js.panoFileError'),
+            malformedURLError: t('js.panoUrlError'),
+            iOS8WebGLError: t('js.panoWebGL'),
+            genericWebGLError: t('js.panoWebGL'),
+            textureSizeError: t('js.panoTooLarge'),
+            unknownError: t('js.panoUnknown'),
           },
         });
         viewer.on('load', () => (viewerEl.dataset.state = 'ready'));
         viewer.on('error', () => (viewerEl.dataset.state = 'error'));
-        viewerEl.setAttribute('aria-label', `360°-Panorama: ${current.title}`);
+        viewerEl.setAttribute('aria-label', t('js.panoRegion', { title: current.title }));
       } catch (err) {
         viewerEl.dataset.state = 'error';
-        viewerEl.innerHTML = '<p class="pano-error">Das Panorama konnte nicht geladen werden. Bitte Seite neu laden.</p>';
+        const msg = document.createElement('p');
+        msg.className = 'pano-error';
+        msg.textContent = t('js.panoError');
+        viewerEl.replaceChildren(msg);
         console.warn(err);
       }
     };
@@ -196,7 +221,7 @@ function initVideos() {
       const id = encodeURIComponent(box.dataset.video);
       const iframe = document.createElement('iframe');
       iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
-      iframe.title = box.dataset.title || 'YouTube-Video';
+      iframe.title = box.dataset.title || t('js.video');
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.allowFullscreen = true;
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -237,10 +262,10 @@ function initCarousel() {
   const renderCaption = () => {
     if (!caption) return;
     const on = soundBtn?.getAttribute('aria-pressed') === 'true';
-    const label = slides[index].dataset.soundLabel || '';
+    // Kein Name des Klangs anzeigen – nur ein Hinweis, solange der Browser noch auf das erste Tippen wartet
     const waiting = caption.classList.contains('is-waiting');
-    caption.textContent = on ? (waiting ? `${label} – zum Anhören einmal tippen` : label) : '';
-    caption.hidden = !on || !caption.textContent;
+    caption.textContent = on && waiting ? t('js.soundTap') : '';
+    caption.hidden = !caption.textContent;
   };
 
   const go = (i) => {
@@ -284,7 +309,7 @@ function initCarousel() {
   };
   const renderToggle = () => {
     controls.classList.toggle('is-paused', userPaused);
-    toggle.setAttribute('aria-label', userPaused ? 'Diashow starten' : 'Diashow anhalten');
+    toggle.setAttribute('aria-label', userPaused ? t('js.carouselPlay') : t('js.carouselPause'));
   };
 
   toggle.addEventListener('click', () => {
@@ -316,7 +341,7 @@ function initCarousel() {
   };
   const setPressed = (on) => {
     soundBtn.setAttribute('aria-pressed', String(on));
-    soundBtn.setAttribute('aria-label', on ? 'Naturklang ausschalten' : 'Naturklang einschalten');
+    soundBtn.setAttribute('aria-label', on ? t('js.soundOff') : t('js.soundOn'));
     renderCaption();
   };
   const onSoundState = (state) => {
@@ -336,7 +361,7 @@ function initCarousel() {
       await ambience?.disable().catch(() => {});
       setPressed(false);
       if (!auto && caption) {
-        caption.textContent = 'Der Klang konnte nicht abgespielt werden.';
+        caption.textContent = t('js.soundError');
         caption.hidden = false;
       }
     } finally {
@@ -440,8 +465,37 @@ const WEATHER_ICONS = {
 };
 const deg = (n) => (n == null ? '–' : `${n < 0 ? '−' : ''}${Math.abs(n)}°`);
 
-const dayFmt = new Intl.DateTimeFormat('de-CH', { weekday: 'short', timeZone: 'UTC' });
-const dateFmt = new Intl.DateTimeFormat('de-CH', { day: 'numeric', month: 'numeric', timeZone: 'UTC' });
+// Manche Browser melden eine Sprache als unterstützt, haben aber keine Tagesnamen dafür (Chrome: Bosnisch → "Thu").
+// Dann die nächste Sprache aus der Liste nehmen (Bosnisch → Kroatisch / Serbisch lateinisch, gleiche Wörter).
+const DATE_LOCALE = (() => {
+  const list = I18N.locales?.length ? I18N.locales : [LOCALE];
+  if (list.length < 2) return list[0];
+  const probe = (l, weekday) => new Intl.DateTimeFormat(l, { weekday, timeZone: 'UTC' }).format(new Date(Date.UTC(2026, 0, 1)));
+  // Ohne echte Daten liefert der Browser englische Kürzel ("Thu") – auch für den ausgeschriebenen Tag
+  const missing = (l) => probe(l, 'long') === probe(l, 'short') || /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)/.test(probe(l, 'long'));
+  try {
+    return list.find((l) => !missing(l)) || list[0];
+  } catch {
+    return list[0];
+  }
+})();
+const safeFmt = (opts) => {
+  try {
+    return new Intl.DateTimeFormat(DATE_LOCALE, { ...opts, timeZone: 'UTC' });
+  } catch {
+    return new Intl.DateTimeFormat('de-CH', { ...opts, timeZone: 'UTC' });
+  }
+};
+const dayFmt = safeFmt({ weekday: 'short' });
+const dayLongFmt = safeFmt({ weekday: 'long' });
+const dateFmt = safeFmt({ day: 'numeric', month: 'numeric' });
+// "Do." → "Do", "jeu." → "Jeu", "пятница" → "Пятница"
+const dayName = (fmt, date) => {
+  const s = fmt.format(date).replace(/\.$/, '');
+  return s.charAt(0).toLocaleUpperCase(DATE_LOCALE) + s.slice(1);
+};
+// Wettertext in der Sprache der Seite (der Server liefert nur den Code + deutschen Text)
+const wxText = (code, fallback) => (code != null && I18N.s?.[`wx.${code}`]) || fallback || '';
 const smallIcon = (name) =>
   `<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WEATHER_ICONS[name] || WEATHER_ICONS.cloud}</svg>`;
 
@@ -450,7 +504,7 @@ function renderForecast(table, today, days) {
   if (!table) return;
   const body = $('tbody', table);
   body.textContent = '';
-  const rows = [...(today ? [{ ...today, label: 'Heute' }] : []), ...days];
+  const rows = [...(today ? [{ ...today, label: t('js.today') }] : []), ...days];
   const title = table.previousElementSibling;
   table.hidden = !rows.length;
   if (title) title.hidden = !rows.length;
@@ -463,21 +517,32 @@ function renderForecast(table, today, days) {
   for (const d of rows) {
     const date = new Date(`${d.date}T00:00:00Z`);
     const tr = document.createElement('tr');
+    tr.setAttribute('role', 'row'); // Tabellen-Rolle bleibt erhalten, auch wenn das CSS am Computer Spalten daraus macht
     if (d.label) tr.className = 'is-today';
-    const day = cell('th', 'forecast-day', d.label || dayFmt.format(date).replace('.', ''));
+    const day = cell('th', 'forecast-day');
     day.scope = 'row';
+    day.setAttribute('role', 'rowheader');
+    if (d.label) day.append(d.label);
+    else day.append(cell('span', 'forecast-dayname', dayName(dayFmt, date)), cell('span', 'forecast-dayname-long', dayName(dayLongFmt, date)));
     day.append(cell('span', 'forecast-date', dateFmt.format(date)));
     const wx = cell('td', 'forecast-wx');
+    wx.setAttribute('role', 'cell');
     const inner = cell('div', 'forecast-wx-inner');
     const icon = cell('span', 'forecast-icon');
     icon.innerHTML = smallIcon(d.icon);
     const txt = cell('span', 'forecast-text');
-    txt.append(cell('span', 'forecast-desc', d.text));
-    const extra = d.snow > 0 ? `Neuschnee ${String(d.snow).replace('.', ',')} cm` : d.precip != null && d.precip >= 20 ? `Niederschlag ${d.precip} %` : '';
+    txt.append(cell('span', 'forecast-desc', wxText(d.code, d.text)));
+    const extra = d.snow > 0 ? t('js.snow', { n: num(d.snow) }) : d.precip != null && d.precip >= 20 ? t('js.precip', { n: d.precip }) : '';
     if (extra) txt.append(cell('span', 'forecast-precip', extra));
     inner.append(icon, txt);
     wx.append(inner);
-    tr.append(day, wx, cell('td', 'num forecast-min', deg(d.min)), cell('td', 'num forecast-max', deg(d.max)));
+    const min = cell('td', 'num forecast-min', deg(d.min));
+    const max = cell('td', 'num forecast-max', deg(d.max));
+    min.setAttribute('role', 'cell');
+    max.setAttribute('role', 'cell');
+    min.dataset.label = body.dataset.minLabel || '';
+    max.dataset.label = body.dataset.maxLabel || '';
+    tr.append(day, wx, min, max);
     body.append(tr);
   }
 }
@@ -495,7 +560,7 @@ async function initWeather() {
     if (card) {
       $('[data-w-icon]', card).innerHTML = icon;
       $('[data-w-temp]', card).textContent = deg(w.temperature);
-      $('[data-w-text]', card).textContent = w.text;
+      $('[data-w-text]', card).textContent = wxText(w.code, w.text);
       $('[data-w-range]', card).textContent = `${deg(w.min)} / ${deg(w.max)}`;
       $('[data-w-feels]', card).textContent = deg(w.feelsLike);
       $('[data-w-wind]', card).textContent = w.wind == null ? '–' : `${w.wind} km/h`;
@@ -508,11 +573,11 @@ async function initWeather() {
       temp.textContent = deg(w.temperature);
       const extra = document.createElement('span');
       extra.className = 'chip-extra';
-      extra.textContent = ` · ${w.text} · ${w.place}`;
+      extra.textContent = ` · ${wxText(w.code, w.text)} · ${w.place}`;
       const label = document.createElement('span');
       label.append(temp, extra);
       chip.append(label);
-      chip.setAttribute('aria-label', `Aktuell ${deg(w.temperature)}, ${w.text} in ${w.place}`);
+      chip.setAttribute('aria-label', t('js.now', { temp: deg(w.temperature), text: wxText(w.code, w.text), place: w.place }));
       chip.hidden = false;
     }
   } catch {
@@ -527,7 +592,7 @@ function initMaps() {
   const load = (block) => import(document.documentElement.dataset.karte || '/js/karte.js').then((m) => m.createMap(block)).catch((err) => {
     console.warn(err);
     const ph = $('.map-placeholder', block);
-    if (ph) ph.textContent = 'Die Karte konnte nicht geladen werden.';
+    if (ph) ph.textContent = t('js.mapError');
   });
   if (!('IntersectionObserver' in window)) return blocks.forEach(load);
   const io = new IntersectionObserver((entries) => {

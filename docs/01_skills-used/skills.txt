@@ -15,7 +15,10 @@ Frontend
 - Pannellum (360°-Panorama-Viewer, WebGL)
 - Leaflet (interaktive Karte, OpenStreetMap / OpenTopoMap, Kategorien-Filter)
 - Prozedurales Rendering (numpy): 360°-Panoramen in vier Jahreszeiten mit echter Perspektive
-- 7-Tage-Wettervorschau mit Temperaturbalken
+- 7-Tage-Wettervorschau (Handy: Tabelle; Computer: heute ganze Zeile + 7 Spalten per CSS Grid, Tabellen-Rollen per ARIA)
+- Mehrsprachigkeit (i18n) in 8 Sprachen: Sprach-Präfix in der Adresse, hreflang, Sitemap mit xhtml:link,
+  Übersetzungen per Deep-Merge mit deutschem Fallback, Intl.DateTimeFormat mit Sprach-Fallback, Sprachauswahl mit <details> (ohne JS nutzbar)
+- Schriften für Latein, Latein erweitert (Bosnisch) und Kyrillisch (Russisch), System-Schrift für Chinesisch
 - Klangsynthese (numpy, ffmpeg): periodische Naturklänge, Web Audio API mit Überblendung
 - Wischbare Reihen (CSS scroll-snap) mit "Alle ansehen"-Karte
 - Hero-Karussell (barrierefrei: Pause, Punkte, Wischen, reduzierte Bewegung)

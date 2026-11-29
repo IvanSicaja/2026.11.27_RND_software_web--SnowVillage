@@ -1,0 +1,292 @@
+{
+  "site": {
+    "tagline": "Ski village in the Alps",
+    "description": "Steinbach – a quiet ski village at 1,450 m above sea level. Slopes, mountain lakes and excursions, 360° panoramas, pictures and news from the village.",
+    "hero": {
+      "eyebrow": "1,450 m above sea level · Alps",
+      "title": "Stone, water, wood. And lots of snow.",
+      "text": "A village that needs no explanation. Wide slopes in the morning, quiet mountain lakes in the afternoon and lights in the wooden houses at night.",
+      "slides": [
+        {
+          "alt": "Alpine village with a church in front of wooded mountains"
+        },
+        {
+          "alt": "Skiers riding down a snowy slope in the sunlight"
+        },
+        {
+          "alt": "Snow-covered mountains reflected in a calm mountain lake"
+        },
+        {
+          "alt": "Illuminated houses of a village in the evening"
+        },
+        {
+          "alt": "Aerial view of a football pitch between rocks and the sea"
+        }
+      ]
+    },
+    "facts": [
+      {
+        "label": "Ski area"
+      },
+      {
+        "label": "Slopes"
+      },
+      {
+        "label": "Lifts"
+      },
+      {
+        "value": "Dec–Apr",
+        "label": "Winter season"
+      }
+    ],
+    "intro": {
+      "title": "Welcome to Steinbach",
+      "text": "Steinbach lies at the end of a quiet valley, surrounded by peaks over 3,000 metres. In winter the lifts take you straight from the village into the ski area; in summer, hiking trails lead from here to mountain lakes, gorges and alpine pastures. Everything is within walking distance – the car stays parked.",
+      "weatherTitle": "Weather in Steinbach"
+    },
+    "contact": {
+      "organisation": "Steinbach Tourist Office",
+      "country": "Switzerland",
+      "hours": [
+        "Mon–Fri: 08:30–12:00, 13:30–18:00",
+        "Sat: 09:00–12:00",
+        "December to April also Sun: 09:00–12:00"
+      ]
+    },
+    "arrival": [
+      {
+        "title": "By train & bus",
+        "text": "Hourly by PostBus from the station in the valley, journey time about 25 minutes. The stop is right on the village square."
+      },
+      {
+        "title": "By car",
+        "text": "Along the valley road to the village entrance. Car park with 300 spaces; carry snow chains in winter."
+      },
+      {
+        "title": "In the village",
+        "text": "Steinbach is car-free. The village bus and ski bus run free of charge every 15 minutes."
+      }
+    ],
+    "village": {
+      "title": "Village life & tradition",
+      "text": "Everyone knows each other here. On Sundays the bells ring, on Saturdays FC Steinbach plays on the pitch by the stream – and in Advent the whole village sings with an accordion on the village square.",
+      "items": [
+        {
+          "title": "The church",
+          "text": "The heart of the village for over 300 years.",
+          "alt": "White wooden church with a tall tower in the snow"
+        },
+        {
+          "title": "Christmas carols",
+          "text": "Accordion, mulled wine and songs everyone knows.",
+          "alt": "Man playing the accordion"
+        },
+        {
+          "title": "FC Steinbach",
+          "text": "The pitch by the stream – with the best view in the league.",
+          "alt": "Green meadow in front of wooded mountains under clouds"
+        },
+        {
+          "title": "Advent market",
+          "text": "Wooden stalls, candlelight and punch on the village square.",
+          "alt": "Wooden stall with Christmas lights in the evening"
+        },
+        {
+          "title": "Old wooden houses",
+          "text": "Built by hand, lived in for generations.",
+          "alt": "Wooden hut in a snowy landscape"
+        },
+        {
+          "title": "Village band",
+          "text": "Rehearsals on Fridays – listeners are explicitly welcome.",
+          "alt": "Musician playing the accordion"
+        }
+      ]
+    },
+    "map": {
+      "tiles": [
+        {
+          "attribution": "Imagery © <a href=\"https://www.esri.com\">Esri</a>, Maxar, Earthstar Geographics, GIS User Community"
+        },
+        {
+          "attribution": "Imagery © <a href=\"https://www.esri.com\">Esri</a>, Maxar, Earthstar Geographics, GIS User Community"
+        }
+      ]
+    }
+  },
+  "media": {
+    "panoramas": [
+      {
+        "title": "Winter",
+        "text": "Snow-covered firs, a frozen mountain lake and lights in the wooden houses."
+      },
+      {
+        "title": "Spring",
+        "text": "Blossoming trees, flower meadows and snow only left on the peaks."
+      },
+      {
+        "title": "Summer",
+        "text": "Lush green, clear water for swimming and long evenings by the lake."
+      },
+      {
+        "title": "Autumn",
+        "text": "Golden larches, warm light and the first snow on the peaks."
+      }
+    ],
+    "gallery": [
+      {
+        "alt": "Church in front of a snow-covered mountain",
+        "caption": "Church in winter"
+      },
+      {
+        "alt": "Snowy village in a frosty forest in front of mountains",
+        "caption": "Hoarfrost over the village"
+      },
+      {
+        "alt": "Skiers on a chairlift in the sun",
+        "caption": "Up on the chairlift"
+      },
+      {
+        "alt": "Wooden stall with Christmas lights in the evening",
+        "caption": "Advent market on the village square"
+      },
+      {
+        "alt": "Wooden hut in a snowy landscape",
+        "caption": "Wood, snow and silence"
+      },
+      {
+        "alt": "Mountain lake reflecting snow-capped peaks under a blue sky",
+        "caption": "The mountain lake"
+      },
+      {
+        "alt": "Musician playing the accordion",
+        "caption": "Music is part of it"
+      },
+      {
+        "alt": "People on a sunny ski slope",
+        "caption": "A day on the slopes"
+      },
+      {
+        "alt": "Christmas market with lights and many people",
+        "caption": "Lights in Advent"
+      },
+      {
+        "alt": "Hikers on a path by a mountain lake",
+        "caption": "Hiking by the water"
+      },
+      {
+        "alt": "Aerial view of a football pitch between rocks and the sea",
+        "caption": "Football with a view"
+      },
+      {
+        "alt": "Alpine village with a church in front of wooded mountains",
+        "caption": "The village in the valley"
+      }
+    ],
+    "videos": [
+      {
+        "title": "A winter's day in Steinbach",
+        "text": "From the first lift to sunset on the terrace."
+      },
+      {
+        "title": "Mountain lake & gorge",
+        "text": "The most beautiful trails around the village."
+      },
+      {
+        "title": "The slopes from above",
+        "text": "Drone flight over the ski area."
+      }
+    ],
+    "places": [
+      {
+        "title": "Mountain lake",
+        "distance": "20 min on foot",
+        "kind": "Water",
+        "text": "A clear lake below the summit. Frozen in winter and ideal for a walk, perfect for swimming in summer."
+      },
+      {
+        "title": "Stone gorge",
+        "distance": "45 min on foot",
+        "kind": "Stone",
+        "text": "A secured walkway leads through the narrow rocky gorge – with waterfalls, and icicles in winter."
+      },
+      {
+        "title": "Old alpine hut",
+        "distance": "1 hr winter hike",
+        "kind": "Wood",
+        "text": "An 18th-century wooden hut with mountain cheese, soup and a view over the valley."
+      },
+      {
+        "title": "Viewpoint summit",
+        "distance": "15 min by cable car",
+        "kind": "Metal",
+        "text": "The steel suspension bridge at 2,600 m offers a view of 40 four-thousand-metre peaks."
+      }
+    ]
+  },
+  "map": {
+    "Seeweg zum Bergsee": {
+      "name": "Lake trail to the mountain lake",
+      "description": "Easy circular walk to the mountain lake with a fireplace on the shore. Also groomed in winter.",
+      "duration": "1 hr 15 min"
+    },
+    "Panoramaweg zur Alten Alp": {
+      "name": "Panorama trail to the Old Alpine Hut",
+      "description": "Scenic trail across the sunny terrace to the Old Alpine Hut. Refreshments available.",
+      "duration": "3 hrs"
+    },
+    "Schluchtweg": {
+      "name": "Gorge trail",
+      "description": "Down through the forest to the stone gorge, then on along the secured walkway.",
+      "duration": "1 hr (one way)"
+    },
+    "Bachrunde": {
+      "name": "Stream loop",
+      "description": "Flat, illuminated running loop along the stream. Ideal in the morning.",
+      "duration": "30 min"
+    },
+    "Waldlauf": {
+      "name": "Forest run",
+      "description": "Soft forest floor, gentle climbs, lots of shade in summer.",
+      "duration": "50 min"
+    },
+    "Talrunde": {
+      "name": "Valley loop",
+      "description": "Paved loop through the valley with little traffic. For e-bikes and road bikes.",
+      "duration": "1 hr 15 min"
+    },
+    "Bike zur Alten Alp": {
+      "name": "Bike to the Old Alpine Hut",
+      "description": "Gravel track with 450 metres of climbing. Mountain bike or e-MTB recommended.",
+      "duration": "1 hr (uphill)"
+    },
+    "Aussichtspunkt Hängebrücke": {
+      "name": "Suspension bridge viewpoint",
+      "description": "Steel suspension bridge at 2,600 m – a view over 40 peaks. Reachable by cable car."
+    },
+    "Bergsee": {
+      "name": "Mountain lake",
+      "description": "Clear mountain lake, frozen in winter. Fireplace and wooden benches on the shore."
+    },
+    "Steinschlucht": {
+      "name": "Stone gorge",
+      "description": "Narrow rocky gorge with waterfalls, and icicles in winter."
+    },
+    "Alte Alp": {
+      "name": "Old Alpine Hut",
+      "description": "18th-century wooden hut with mountain cheese and soup."
+    },
+    "Dorfkirche": {
+      "name": "Village church",
+      "description": "Baroque church in the village centre. Open daily."
+    },
+    "Sonnenbank am Waldrand": {
+      "name": "Sunny bench at the forest edge",
+      "description": "The finest bench in the village: evening sun and a view over the whole valley."
+    },
+    "Fussballplatz FC Steinbach": {
+      "name": "FC Steinbach football pitch",
+      "description": "The pitch by the stream. Home games on Saturdays at 4 pm in summer."
+    }
+  }
+}

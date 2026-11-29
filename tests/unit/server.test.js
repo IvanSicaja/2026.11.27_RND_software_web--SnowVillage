@@ -197,7 +197,9 @@ test('Startseite: wischbare Reihen enden mit "Alle ansehen"', async () => {
   const more = [...body.matchAll(/<a class="more-card[^"]*" href="([^"]+)">/g)].map((m) => m[1]);
   assert.deepEqual(more, ['/ausflugsziele', '/dorfleben', '/panorama', '/videos', '/blog']);
   // Galerie als Mosaik mit 9 Bildern, Videos: 2 + "Alle Videos"
-  assert.equal((body.match(/<ul class="gallery" data-gallery>[\s\S]*?<\/ul>/)[0].match(/data-gallery-item/g) || []).length, 9);
+  const mosaic = body.match(/<div class="mosaic" data-gallery>[\s\S]*?<\/div>/)[0];
+  assert.equal((mosaic.match(/mosaic-item--quer/g) || []).length, 6);
+  assert.equal((mosaic.match(/mosaic-item--hoch/g) || []).length, 2);
   assert.equal((body.match(/<div class="grid grid--videos">[\s\S]*?class="more-card/)[0].match(/class="video-card/g) || []).length, 2);
   // Jede Reihe: höchstens 4 Karten vor "Alle ansehen"
   for (const m of body.matchAll(/data-scroll-row>([\s\S]*?)<a class="more-card/g)) {
@@ -208,7 +210,7 @@ test('Startseite: wischbare Reihen enden mit "Alle ansehen"', async () => {
   // Dorfleben: nur die ersten 3 auf der Startseite, alle auf /dorfleben
   const village = await (await get('/dorfleben')).text();
   assert.equal((village.match(/class="village-card"/g) || []).length, store.site.village.items.length);
-  assert.equal((body.match(/class="village-card"/g) || []).length, 4);
+  assert.equal((body.match(/class="village-card"/g) || []).length, 3); // Dorfleben: 3 + "Alle ansehen"
 });
 
 test('Karussell: jedes Bild hat einen eigenen Naturklang, alle Dateien vorhanden', async () => {

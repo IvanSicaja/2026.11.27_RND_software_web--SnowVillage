@@ -38,7 +38,27 @@ Alles steht im Ordner `data/`:
 | `data/site.json` | Dorfname, **Koordinaten (für Wetter & Karte)**, Karussell-Bilder, Texte, Zahlen, Dorfleben, Kontakt, Anreise |
 | `data/media.json` | 360°-Panoramen, Galerie, Videos, Ausflugsziele |
 | `data/karte.geojson` | Routen (Wandern, Laufen, Velo) und Aussichtspunkte für die Karte |
-| `data/articles/*.md` | Blog-Beiträge |
+| `data/articles/*.md` | Blog-Beiträge (Übersetzungen: `*.en.md`, `*.zh.md` …) |
+| `data/translations/<sprache>.json` | Übersetzte Texte für Seite, Medien und Karte |
+
+## 8 Sprachen
+
+Oben rechts – links neben dem Menü-Knopf, am Computer ganz rechts nach dem Menü – wählt man die Sprache:
+**Bosanski, Deutsch, English, 中文, Русский, Español, Français, Italiano.** Die Auswahl sitzt auf Handy und Computer an derselben Stelle
+und funktioniert auch ohne JavaScript.
+
+- **Adressen:** Deutsch ohne Präfix (`/galerie`), alle anderen mit Sprachkürzel (`/en/galerie`, `/zh/galerie` …).
+  Beim Wechsel bleibt man auf derselben Seite; alle Links bleiben in der gewählten Sprache. Keine Cookies.
+- **Suchmaschinen:** `hreflang`-Verweise auf jeder Seite, Sitemap mit allen Sprachen, RSS-Feed pro Sprache (`/fr/blog/feed.xml`).
+- **Wo stehen die Texte?**
+  | Was | Datei |
+  |---|---|
+  | Menü, Knöpfe, Überschriften, Hinweise, Wettertexte | `main/locales/<sprache>.json` (alle 8 Dateien haben dieselben Schlüssel) |
+  | Inhalte (Startbild, Dorfleben, Galerie, Orte, Anreise …) | `data/translations/<sprache>.json` – gleiche Struktur wie `site.json` / `media.json`, nur die Texte |
+  | Routen auf der Karte | `data/translations/<sprache>.json` → `map` → deutscher Routenname als Schlüssel |
+  | Blog-Beitrag | gleicher Dateiname + Kürzel, z. B. `2026-11-01-saisonstart.en.md` (Datum, Bild und Adresse übernimmt er vom deutschen Beitrag) |
+- Fehlt eine Übersetzung, erscheint automatisch der deutsche Text – nichts geht kaputt. Ein Test meldet aber jede fehlende Übersetzung.
+- Wochentage und Datum zeigt der Browser in der jeweiligen Sprache (Bosnisch notfalls mit den gleichlautenden kroatischen Namen).
 
 ### Zuerst: Koordinaten des Dorfes eintragen
 
@@ -56,7 +76,7 @@ Danach zeigen **Temperatur** und **Karte** automatisch den richtigen Ort.
 Die Website sieht auf Handy, Tablet und Computer gleich aus (Handy-Layout als Vorlage). Einziger Unterschied:
 **Karussell und 360°** sind auf dem Handy im **Hochformat 9:16**, ab 768 px Breite (oder Handy quer) im **Querformat 16:9**.
 Das Karussell ist immer so breit wie alle anderen Abschnitte (gleicher Rand); ist der Bildschirm niedriger als das Bild,
-wird es oben/unten etwas zugeschnitten. Auf grossen Bildschirmen steht das Wetter zweispaltig (links aktuell, rechts 7 Tage).
+wird es oben/unten etwas zugeschnitten. Das Wetter nutzt am Computer die ganze Breite (heute oben, 7 Tage als Spalten), am Handy bleibt es eine Tabelle.
 
 **Brauche ich zwei Fotos pro Bild?** Nein. Für Unsplash-Fotos wird automatisch der passende Ausschnitt erzeugt
 (intelligenter Zuschnitt auf den interessantesten Bildteil). Für eigene Fotos in `data/site.json` → `hero.slides`:
@@ -74,7 +94,8 @@ wird es oben/unten etwas zugeschnitten. Auf grossen Bildschirmen steht das Wette
   Pause/Start, ein Balken pro Bild zum Antippen (zeigt auch den Fortschritt) und der **Lautsprecher-Knopf**.
 - Jedes Bild hat einen **eigenen Naturklang** (Kirchenglocken & Vögel, Bergwind & Ski, Bergsee, Kaminfeuer, Meer & Möwen).
   **Ton ist standardmässig an.** Browser erlauben Ton erst nach der ersten Berührung der Seite – darum startet der Klang
-  spätestens beim ersten Tippen/Klicken irgendwo auf der Seite (vorher steht unter der Leiste „zum Anhören einmal tippen“).
+  spätestens beim ersten Tippen/Klicken irgendwo auf der Seite (vorher steht unter der Leiste „Zum Anhören des Naturklangs einmal tippen“).
+  Der Name des Klangs wird nicht angezeigt.
   Wer den Ton ausschaltet, bei dem bleibt er aus (im Browser gemerkt). Beim Bildwechsel wird weich übergeblendet.
 - **Ruhe beim Lesen:** Scrollt man nach unten (Startbild nicht mehr sichtbar), pausieren Diashow und Klang weich.
   Zurück oben geht beides genau dort weiter, wo es angehalten hat. Ebenso, wenn der Browser-Tab im Hintergrund ist.
@@ -82,9 +103,11 @@ wird es oben/unten etwas zugeschnitten. Auf grossen Bildschirmen steht das Wette
 
 ## Wischbare Reihen
 
-Ausflugsziele, Dorfleben & Tradition, 360°-Ansichten und Aktuelles sind gleich aufgebaut: **eine Reihe mit höchstens
-4 Karten, danach „Alle ansehen“**. Die **Galerie** ist ein Mosaik mit 9 Bildern, bei den **Videos** stehen 2 Videos und
-daneben „Alle Videos“. Oben rechts steht zusätzlich
+Ausflugsziele, 360°-Ansichten und Aktuelles: **eine Reihe mit 4 Karten, danach „Alle ansehen“**; Dorfleben & Tradition:
+**3 Karten + „Alle ansehen“**. Sichtbar sind auf dem Tablet **2½**, am Computer **3½** Karten – die halbe Karte und der
+Pfeil rechts zeigen, dass es weitergeht (die 360°-Reihe bleibt wie bisher).
+Die **Galerie** ist ein Mosaik: am Computer links und rechts je 3 Querformate, in der Mitte 2 Hochformate; auf dem Handy
+ein ruhiges 2-Spalten-Raster. Bei den **Videos** stehen 2 Videos und daneben „Alle Videos“. Oben rechts steht zusätzlich
 der Link zur Übersicht. Die Reihen stehen auf allen Bildschirmen **in einer Linie**
 zum seitlichen Scrollen (Wischen, Trackpad, Shift+Mausrad, Pfeiltasten oder die runden Blätter-Knöpfe am Computer). Am Ende jeder Reihe führt die Karte **„Alle ansehen“** (mit Foto im Hintergrund) zur Übersichtsseite
 (`/ausflugsziele`, `/dorfleben`, `/panorama`, `/blog`). Seitliches Scrollen löst nie die „Zurück“-Geste des Browsers aus
@@ -149,6 +172,10 @@ Tag + Datum, Wetter (Symbol, Text, Niederschlag oder Neuschnee in cm), **Min.** 
 Die Daten kommen von [Open-Meteo](https://open-meteo.com) für die Koordinaten in `data/site.json`.
 Der Server fragt höchstens alle 10 Minuten ab und speichert das Ergebnis – die Website bleibt schnell, auch bei vielen Besuchern.
 Fällt der Wetterdienst aus, wird der Wetterbereich einfach ausgeblendet.
+
+**Am Computer (ab 960 px)** nutzt die Wetterkarte die ganze Breite: oben das aktuelle Wetter mit Kennzahlen nebeneinander,
+darunter **heute** gross über die ganze Zeile und die **nächsten 7 Tage als 7 Spalten** (Wochentag, Datum, Wetter, Min./Max.).
+Auf Handy und Tablet bleibt die Tabelle mit einer Zeile pro Tag.
 
 > Open-Meteo ist für nicht-kommerzielle Nutzung kostenlos. Für eine offizielle Tourismus-Website ggf. ein günstiges [API-Abo](https://open-meteo.com/en/pricing) prüfen.
 
@@ -230,7 +257,7 @@ npm run test:e2e       # echte Browser, Desktop + Handy (Playwright + axe)
 
 Für die Browser-Tests einmalig `npx playwright install chromium` ausführen (oder Google Chrome installiert haben).
 
-Geprüft werden u. a.: **Startbild bei 11 Bildschirmgrössen von 320 bis 2560 px** (volle Breite, Überschrift im Bild), Ladebalken des Karussells, Galerie-Mosaik, Videos, Wetter zweispaltig, **Layout bei 390, 768, 1280 und 1920 px Breite** (eine Linie, max. 4 Karten + „Alle ansehen“), Bildformat 9:16/16:9 inkl. Drehen des Handys, Ton standardmässig an, **jeder Menüeintrag auf Handy und Desktop**, Zoom-in, Grösse der Steuerleiste, Pause beim Runterscrollen, Naturklänge (an/aus, Wechsel, Fehlerfall), wischbare Reihen mit „Alle ansehen“, Wettertabelle, alle Footer-Links, alle Seiten und Artikel, Aufbau des Startbilds, 7-Tage-Wetter, kaputte Bilder und Links, Barrierefreiheit (WCAG 2.1 AA), Handy-Menü, Karussell (automatisch, Punkte, Pause, Wischen), Wetter (inkl. Ausfall), Karte (Satellit als Standard, Ansicht wechseln und merken, Filter, Popups, Google-Links), KML/GPX-Import, 360°-Viewer, Lightbox, Video-Laden, Ersatzbilder, 404, Funktion ohne JavaScript, Sicherheits-Header, Ladezeit.
+Geprüft werden u. a.: **alle 8 Sprachen** (jede Seite in jeder Sprache, vollständige Übersetzungen, keine deutschen Reste, Sprachauswahl-Position auf Handy und Computer, Sprachwechsel bleibt auf derselben Seite, ohne JavaScript, Wetter/Karte/Karussell übersetzt, Barrierefreiheit pro Sprache), **Wetter am Computer** (heute über die ganze Zeile, 7 gleich breite Spalten bei 1024/1280/1920 px; Handy unverändert), **Startbild bei 11 Bildschirmgrössen von 320 bis 2560 px** (volle Breite, Überschrift im Bild), Ladebalken des Karussells, Galerie-Mosaik, Videos, Wetter zweispaltig, **Layout bei 390, 768, 1280 und 1920 px Breite** (eine Linie, max. 4 Karten + „Alle ansehen“), Bildformat 9:16/16:9 inkl. Drehen des Handys, Ton standardmässig an, **jeder Menüeintrag auf Handy und Desktop**, Zoom-in, Grösse der Steuerleiste, Pause beim Runterscrollen, Naturklänge (an/aus, Wechsel, Fehlerfall), wischbare Reihen mit „Alle ansehen“, Wettertabelle, alle Footer-Links, alle Seiten und Artikel, Aufbau des Startbilds, 7-Tage-Wetter, kaputte Bilder und Links, Barrierefreiheit (WCAG 2.1 AA), Handy-Menü, Karussell (automatisch, Punkte, Pause, Wischen), Wetter (inkl. Ausfall), Karte (Satellit als Standard, Ansicht wechseln und merken, Filter, Popups, Google-Links), KML/GPX-Import, 360°-Viewer, Lightbox, Video-Laden, Ersatzbilder, 404, Funktion ohne JavaScript, Sicherheits-Header, Ladezeit.
 Externe Dienste (Fotos, Kartenbilder, Wetter, YouTube) werden in den Tests durch lokale Daten ersetzt – die Tests laufen auch ohne Internet.
 
 ## Platzhalter-Bilder neu erzeugen (optional, Python)

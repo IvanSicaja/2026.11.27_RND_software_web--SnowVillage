@@ -29,7 +29,13 @@ const el = (tag, cls, text) => {
   if (text != null) n.textContent = text;
   return n;
 };
-const fmtKm = (km) => `${String(km).replace('.', ',')} km`;
+// Texte in der Sprache der Seite (vom Server in <script id="i18n"> eingebettet)
+let I18N = {};
+try {
+  I18N = JSON.parse(document.getElementById('i18n')?.textContent || '{}');
+} catch { /* Standardtexte */ }
+const t = (key) => I18N.s?.[key] ?? key;
+const fmtKm = (km) => `${String(km).replace('.', I18N.dec || ',')} km`;
 
 function popupContent(item, category) {
   const box = el('div', 'map-popup');
@@ -38,7 +44,7 @@ function popupContent(item, category) {
   const meta = [item.lengthKm ? fmtKm(item.lengthKm) : '', item.duration, item.difficulty].filter(Boolean).join(' · ');
   if (meta) box.append(el('p', 'map-popup-meta', meta));
   if (item.description) box.append(el('p', '', item.description));
-  const a = el('a', 'map-popup-link', item.type === 'line' ? 'Zum Start in Google Maps' : 'In Google Maps öffnen');
+  const a = el('a', 'map-popup-link', item.type === 'line' ? t('js.mapToStart') : t('js.mapOpen'));
   a.href = item.google;
   a.target = '_blank';
   a.rel = 'noopener';
@@ -72,30 +78,37 @@ export async function createMap(root) {
     maxNativeZoom: t.maxNativeZoom || t.maxZoom || 18,
     className: t.monochrome ? 'tiles-mono' : '',
   });
-  for (const t of data.tiles) {
-    const base = L.tileLayer(t.url, tileOpts(t));
-    const extra = (t.overlays || []).map((o) => L.tileLayer(o.url, { ...tileOpts(t), ...o, attribution: '', className: 'tiles-overlay' }));
-    bases[t.name] = extra.length ? L.layerGroup([base, ...extra]) : base;
+  // Gespeichert und in data-base-layer steht immer der interne (deutsche) Name, angezeigt wird die Übersetzung
+  const nameByLabel = {};
+  const layerByName = {};
+  for (const tl of data.tiles) {
+    const base = L.tileLayer(tl.url, tileOpts(tl));
+    const extra = (tl.overlays || []).map((o) => L.tileLayer(o.url, { ...tileOpts(tl), ...o, attribution: '', className: 'tiles-overlay' }));
+    const label = tl.label || tl.name;
+    bases[label] = extra.length ? L.layerGroup([base, ...extra]) : base;
+    nameByLabel[label] = tl.name;
+    layerByName[tl.name] = bases[label];
   }
   let saved = null;
   try {
     saved = localStorage.getItem(STORE_KEY);
   } catch { /* privat / blockiert */ }
-  const startName = saved && bases[saved] ? saved : data.tiles[0]?.name;
-  if (startName) bases[startName].addTo(map);
+  const startName = saved && layerByName[saved] ? saved : data.tiles[0]?.name;
+  if (startName) layerByName[startName].addTo(map);
   root.dataset.baseLayer = startName || '';
   map.on('baselayerchange', (e) => {
-    root.dataset.baseLayer = e.name;
+    const name = nameByLabel[e.name] || e.name;
+    root.dataset.baseLayer = name;
     try {
-      localStorage.setItem(STORE_KEY, e.name);
+      localStorage.setItem(STORE_KEY, name);
     } catch { /* egal */ }
   });
   if (data.tiles.length > 1) {
     const ctl = L.control.layers(bases, null, { position: 'topright', collapsed: true }).addTo(map);
     const toggle = ctl.getContainer().querySelector('.leaflet-control-layers-toggle');
     if (toggle) {
-      toggle.title = 'Kartenansicht wählen';
-      toggle.setAttribute('aria-label', 'Kartenansicht wählen: Satellit, Karte oder Gelände');
+      toggle.title = t('js.mapLayers');
+      toggle.setAttribute('aria-label', t('js.mapLayersLong'));
       toggle.setAttribute('role', 'button');
     }
   }
@@ -132,7 +145,7 @@ export async function createMap(root) {
 
   // Handy: Hinweis zum Aktivieren
   if (coarse) {
-    const hint = el('button', 'map-activate', 'Antippen, um die Karte zu bewegen');
+    const hint = el('button', 'map-activate', t('js.mapActivate'));
     hint.type = 'button';
     hint.addEventListener('click', () => {
       map.dragging.enable();

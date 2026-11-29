@@ -10,6 +10,7 @@ import { createRequire } from 'node:module';
 import { createContentStore } from './content.js';
 import * as views from './views.js';
 import { createWeatherService } from './weather.js';
+import { createTranslator, splitLangPath, localePath, langInfo, DEFAULT_LANG, loadDictionaries } from './i18n.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -17,6 +18,7 @@ const require = createRequire(import.meta.url);
 export function createApp({ contentDir = join(ROOT, '..', 'data'), publicDir = join(ROOT, 'public'), siteUrl, weatherFetch } = {}) {
   const app = express();
   const content = createContentStore(contentDir);
+  loadDictionaries(); // Sprachdateien beim Start prüfen (fehlerhafte Datei = Startfehler statt Laufzeitfehler)
   const isProd = process.env.NODE_ENV === 'production';
   const weather = createWeatherService({ getLocation: () => content.site.location, fetchImpl: weatherFetch });
 
@@ -58,15 +60,27 @@ export function createApp({ contentDir = join(ROOT, '..', 'data'), publicDir = j
     return found;
   };
 
-  const ctx = (req) => ({
-    site: content.site,
-    media: content.media,
-    articles: content.articles,
-    mapItems: content.mapItems,
-    asset,
-    imageVariants,
-    siteUrl: (siteUrl || process.env.SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, ''),
-  });
+  const translators = new Map();
+  const ctx = (req) => {
+    const lang = req.lang || DEFAULT_LANG;
+    const local = content.localized(lang);
+    if (!translators.has(lang)) translators.set(lang, createTranslator(lang));
+    return {
+      lang,
+      langInfo: langInfo(lang),
+      t: translators.get(lang),
+      href: (p) => localePath(lang, p),
+      path: req.basePath || req.path,
+      site: local.site,
+      media: local.media,
+      articles: local.articles,
+      mapItems: local.mapItems,
+      base: { site: content.site, media: content.media }, // deutsche Originaldaten (z. B. für CSS-Klassen)
+      asset,
+      imageVariants,
+      siteUrl: (siteUrl || process.env.SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, ''),
+    };
+  };
 
   /* --- Sicherheit --- */
   // Erlaubte Kartenserver werden aus data/site.json abgeleitet (map.tiles)
@@ -131,9 +145,24 @@ export function createApp({ contentDir = join(ROOT, '..', 'data'), publicDir = j
   app.use('/fonts', express.static(fontDir, staticOpts('365d')));
   app.use(express.static(publicDir, staticOpts(isProd ? '7d' : 0)));
 
+  /* --- Sprache aus der Adresse: /en/galerie → Sprache "en", Seite "/galerie" (Deutsch ohne Präfix) --- */
+  app.use((req, res, next) => {
+    const { lang, path } = splitLangPath(req.path);
+    req.lang = lang;
+    req.basePath = path;
+    if (lang !== DEFAULT_LANG) {
+      const qi = req.url.indexOf('?');
+      const query = qi >= 0 ? req.url.slice(qi) : '';
+      if (req.method === 'GET' && req.path.length > 3 && req.path.endsWith('/')) return res.redirect(301, req.path.replace(/\/+$/, '') + query);
+      req.url = path + query;
+    }
+    next();
+  });
+
   /* --- Seiten --- */
   const send = (res, htmlString, status = 200) => {
-    res.status(status).type('html').set('Cache-Control', 'public, max-age=0, must-revalidate').send(htmlString);
+    res.status(status).type('html').set('Cache-Control', 'public, max-age=0, must-revalidate')
+      .set('Content-Language', langInfo(res.req.lang).htmlLang).send(htmlString);
   };
 
   app.get('/', (req, res) => send(res, views.homePage(ctx(req))));
@@ -145,7 +174,7 @@ export function createApp({ contentDir = join(ROOT, '..', 'data'), publicDir = j
   app.get('/blog', (req, res) => send(res, views.blogPage(ctx(req))));
   app.get('/blog/feed.xml', (req, res) => res.type('application/rss+xml').send(views.feedXml(ctx(req))));
   app.get('/blog/:slug', (req, res, next) => {
-    const article = content.article(req.params.slug);
+    const article = content.article(req.params.slug, req.lang);
     if (!article) return next();
     send(res, views.articlePage(ctx(req), article));
   });
@@ -167,11 +196,12 @@ export function createApp({ contentDir = join(ROOT, '..', 'data'), publicDir = j
     }
   });
 
-  // Abschliessende Schrägstriche entfernen (/galerie/ -> /galerie)
+  // Abschliessende Schrägstriche entfernen (/galerie/ -> /galerie, /en/ -> /en)
   app.use((req, res, next) => {
-    if (req.method === 'GET' && req.path.length > 1 && req.path.endsWith('/')) {
-      const q = req.originalUrl.slice(req.path.length);
-      return res.redirect(301, req.path.replace(/\/+$/, '') + q);
+    const orig = req.originalUrl.split('?')[0];
+    if (req.method === 'GET' && orig.length > 1 && orig.endsWith('/')) {
+      const q = req.originalUrl.slice(orig.length);
+      return res.redirect(301, (orig.replace(/\/+$/, '') || '/') + q);
     }
     next();
   });

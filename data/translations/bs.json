@@ -1,0 +1,292 @@
+{
+  "site": {
+    "tagline": "Skijaško selo u Alpama",
+    "description": "Steinbach – mirno skijaško selo na 1450 m nadmorske visine. Staze, planinska jezera i izletišta, panorame od 360°, slike i novosti iz sela.",
+    "hero": {
+      "eyebrow": "1450 m n. v. · Alpe",
+      "title": "Kamen, voda, drvo. I puno snijega.",
+      "text": "Selo koje ne treba objašnjavati. Široke staze ujutro, mirna planinska jezera poslijepodne i svjetla u drvenim kućama navečer.",
+      "slides": [
+        {
+          "alt": "Alpsko selo s crkvom ispred šumovitih planina"
+        },
+        {
+          "alt": "Skijaši se spuštaju zasniježenom stazom na suncu"
+        },
+        {
+          "alt": "Zasniježene planine ogledaju se u mirnom planinskom jezeru"
+        },
+        {
+          "alt": "Osvijetljene kuće sela navečer"
+        },
+        {
+          "alt": "Fudbalsko igralište između stijena i mora iz zraka"
+        }
+      ]
+    },
+    "facts": [
+      {
+        "label": "Skijalište"
+      },
+      {
+        "label": "Staze"
+      },
+      {
+        "label": "Žičare"
+      },
+      {
+        "value": "dec–apr",
+        "label": "Zimska sezona"
+      }
+    ],
+    "intro": {
+      "title": "Dobro došli u Steinbach",
+      "text": "Steinbach leži na kraju mirne doline, okružen vrhovima višim od 3000 metara. Zimi žičare vode direktno iz sela na skijalište, a ljeti odavde počinju planinarske staze do planinskih jezera, kanjona i planinskih pašnjaka. Sve je dostupno pješice – auto ostaje parkiran.",
+      "weatherTitle": "Vrijeme u Steinbachu"
+    },
+    "contact": {
+      "organisation": "Turistički ured Steinbach",
+      "country": "Švicarska",
+      "hours": [
+        "Pon–pet: 08:30–12:00, 13:30–18:00",
+        "Sub: 09:00–12:00",
+        "Od decembra do aprila i ned: 09:00–12:00"
+      ]
+    },
+    "arrival": [
+      {
+        "title": "Vozom i autobusom",
+        "text": "Svaki sat poštanskim autobusom sa stanice u dolini, vožnja traje oko 25 minuta. Stanica je direktno na seoskom trgu."
+      },
+      {
+        "title": "Automobilom",
+        "text": "Dolinskom cestom do ulaza u selo. Garaža s 300 mjesta, zimi ponesite lance za snijeg."
+      },
+      {
+        "title": "U selu",
+        "text": "Steinbach je bez automobila. Seoski i skijaški autobus voze besplatno svakih 15 minuta."
+      }
+    ],
+    "village": {
+      "title": "Život u selu i tradicija",
+      "text": "Ovdje se svi poznaju. Nedjeljom zvone zvona, subotom FC igra na igralištu kraj potoka – a u adventu cijelo selo pjeva uz harmoniku na seoskom trgu.",
+      "items": [
+        {
+          "title": "Crkva",
+          "text": "Već više od 300 godina srce sela.",
+          "alt": "Bijela drvena crkva s visokim tornjem u snijegu"
+        },
+        {
+          "title": "Božićno pjevanje",
+          "text": "Harmonika, kuhano vino i pjesme koje svi znaju.",
+          "alt": "Muškarac svira harmoniku"
+        },
+        {
+          "title": "FC Steinbach",
+          "text": "Igralište kraj potoka – s najljepšim pogledom u ligi.",
+          "alt": "Zelena livada ispred šumovitih planina pod oblacima"
+        },
+        {
+          "title": "Adventski sajam",
+          "text": "Drveni štandovi, svjetlost svijeća i punč na seoskom trgu.",
+          "alt": "Drveni štand s božićnim svjetlima navečer"
+        },
+        {
+          "title": "Stare drvene kuće",
+          "text": "Građene ručno, generacijama nastanjene.",
+          "alt": "Drvena koliba u zasniježenom krajoliku"
+        },
+        {
+          "title": "Muzičko društvo",
+          "text": "Probe petkom – slušaoci su izričito dobrodošli.",
+          "alt": "Muzičar svira harmoniku"
+        }
+      ]
+    },
+    "map": {
+      "tiles": [
+        {
+          "attribution": "Satelitski snimci © <a href=\"https://www.esri.com\">Esri</a>, Maxar, Earthstar Geographics, GIS User Community"
+        },
+        {
+          "attribution": "Satelitski snimci © <a href=\"https://www.esri.com\">Esri</a>, Maxar, Earthstar Geographics, GIS User Community"
+        }
+      ]
+    }
+  },
+  "media": {
+    "panoramas": [
+      {
+        "title": "Zima",
+        "text": "Zasniježene jele, zaleđeno planinsko jezero i svjetla u drvenim kućama."
+      },
+      {
+        "title": "Proljeće",
+        "text": "Rascvjetano drveće, cvjetne livade i snijeg još samo na vrhovima."
+      },
+      {
+        "title": "Ljeto",
+        "text": "Bujno zelenilo, bistra voda za kupanje i duge večeri kraj jezera."
+      },
+      {
+        "title": "Jesen",
+        "text": "Zlatni ariši, toplo svjetlo i prvi snijeg na vrhovima."
+      }
+    ],
+    "gallery": [
+      {
+        "alt": "Crkva ispred zasniježene planine",
+        "caption": "Crkva zimi"
+      },
+      {
+        "alt": "Zasniježeno selo u smrznutoj šumi ispred planina",
+        "caption": "Inje nad selom"
+      },
+      {
+        "alt": "Skijaši na sjedežnici na suncu",
+        "caption": "Sjedežnicom gore"
+      },
+      {
+        "alt": "Drveni štand s božićnim svjetlima navečer",
+        "caption": "Adventski sajam na seoskom trgu"
+      },
+      {
+        "alt": "Drvena koliba u zasniježenom krajoliku",
+        "caption": "Drvo, snijeg i tišina"
+      },
+      {
+        "alt": "Planinsko jezero u kojem se ogledaju snježni vrhovi pod plavim nebom",
+        "caption": "Planinsko jezero"
+      },
+      {
+        "alt": "Muzičar svira harmoniku",
+        "caption": "Muzika je dio svega"
+      },
+      {
+        "alt": "Ljudi na sunčanoj skijaškoj stazi",
+        "caption": "Dan na stazi"
+      },
+      {
+        "alt": "Božićni sajam sa svjetlima i mnogo ljudi",
+        "caption": "Svjetla u adventu"
+      },
+      {
+        "alt": "Planinari na stazi kraj planinskog jezera",
+        "caption": "Planinarenje uz vodu"
+      },
+      {
+        "alt": "Fudbalsko igralište između stijena i mora iz zraka",
+        "caption": "Fudbal s pogledom"
+      },
+      {
+        "alt": "Alpsko selo s crkvom ispred šumovitih planina",
+        "caption": "Selo u dolini"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Zimski dan u Steinbachu",
+        "text": "Od prve žičare do zalaska sunca na terasi."
+      },
+      {
+        "title": "Planinsko jezero i kanjon",
+        "text": "Najljepše staze oko sela."
+      },
+      {
+        "title": "Staze odozgo",
+        "text": "Let dronom iznad skijališta."
+      }
+    ],
+    "places": [
+      {
+        "title": "Planinsko jezero",
+        "distance": "20 min pješice",
+        "kind": "Voda",
+        "text": "Bistro jezero ispod vrha. Zimi zaleđeno i idealno za šetnju, ljeti za kupanje."
+      },
+      {
+        "title": "Kameni kanjon",
+        "distance": "45 min pješice",
+        "kind": "Kamen",
+        "text": "Osigurana staza vodi kroz uski stjenoviti kanjon – s vodopadima, a zimi i s ledenicama."
+      },
+      {
+        "title": "Stara planina",
+        "distance": "1 h zimskog pješačenja",
+        "kind": "Drvo",
+        "text": "Drvena koliba iz 18. vijeka s planinskim sirom, supom i pogledom na dolinu."
+      },
+      {
+        "title": "Vidikovac na vrhu",
+        "distance": "15 min žičarom",
+        "kind": "Metal",
+        "text": "Čelični viseći most na 2600 m pruža pogled na 40 vrhova viših od četiri hiljade metara."
+      }
+    ]
+  },
+  "map": {
+    "Seeweg zum Bergsee": {
+      "name": "Staza do planinskog jezera",
+      "description": "Ugodna kružna staza do planinskog jezera s ognjištem na obali. Utabana i zimi.",
+      "duration": "1 h 15 min"
+    },
+    "Panoramaweg zur Alten Alp": {
+      "name": "Panoramska staza do Stare planine",
+      "description": "Staza s lijepim pogledom preko sunčane terase do Stare planine. Moguće osvježenje.",
+      "duration": "3 h"
+    },
+    "Schluchtweg": {
+      "name": "Staza kroz kanjon",
+      "description": "Kroz šumu dolje do Kamenog kanjona, zatim dalje osiguranom stazom.",
+      "duration": "1 h (u jednom smjeru)"
+    },
+    "Bachrunde": {
+      "name": "Krug uz potok",
+      "description": "Ravna, osvijetljena trkačka staza uz potok. Idealna ujutro.",
+      "duration": "30 min"
+    },
+    "Waldlauf": {
+      "name": "Trčanje kroz šumu",
+      "description": "Mekano šumsko tlo, blagi usponi, ljeti puno hlada.",
+      "duration": "50 min"
+    },
+    "Talrunde": {
+      "name": "Krug kroz dolinu",
+      "description": "Asfaltirani krug kroz dolinu, malo saobraćaja. Za e-bicikle i cestovne bicikle.",
+      "duration": "1 h 15 min"
+    },
+    "Bike zur Alten Alp": {
+      "name": "Biciklom do Stare planine",
+      "description": "Makadamski put s 450 metara uspona. Preporučuje se brdski bicikl ili e-MTB.",
+      "duration": "1 h (uzbrdo)"
+    },
+    "Aussichtspunkt Hängebrücke": {
+      "name": "Vidikovac Viseći most",
+      "description": "Čelični viseći most na 2600 m – pogled na 40 vrhova. Dostupno žičarom."
+    },
+    "Bergsee": {
+      "name": "Planinsko jezero",
+      "description": "Bistro planinsko jezero, zimi zaleđeno. Ognjište i drvene klupe na obali."
+    },
+    "Steinschlucht": {
+      "name": "Kameni kanjon",
+      "description": "Uski stjenoviti kanjon s vodopadima, a zimi s ledenicama."
+    },
+    "Alte Alp": {
+      "name": "Stara planina",
+      "description": "Drvena koliba iz 18. vijeka s planinskim sirom i supom."
+    },
+    "Dorfkirche": {
+      "name": "Seoska crkva",
+      "description": "Barokna crkva u centru sela. Otvorena svaki dan."
+    },
+    "Sonnenbank am Waldrand": {
+      "name": "Sunčana klupa na rubu šume",
+      "description": "Najljepša klupa u selu: večernje sunce i pogled na cijelu dolinu."
+    },
+    "Fussballplatz FC Steinbach": {
+      "name": "Igralište FC Steinbach",
+      "description": "Igralište kraj potoka. Domaće utakmice ljeti subotom u 16 sati."
+    }
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "site": {
+    "tagline": "Paese sciistico nelle Alpi",
+    "description": "Steinbach – un tranquillo paese sciistico a 1450 m s.l.m. Piste, laghi alpini e mete per escursioni, panorami a 360°, immagini e notizie dal paese.",
+    "hero": {
+      "eyebrow": "1450 m s.l.m. · Alpi",
+      "title": "Pietra, acqua, legno. E tanta neve.",
+      "text": "Un paese che non ha bisogno di spiegazioni. Piste ampie al mattino, laghi alpini silenziosi nel pomeriggio e luci nelle case di legno la sera.",
+      "slides": [
+        {
+          "alt": "Paese alpino con chiesa davanti a montagne boscose"
+        },
+        {
+          "alt": "Sciatori scendono lungo una pista innevata al sole"
+        },
+        {
+          "alt": "Montagne innevate si specchiano in un tranquillo lago alpino"
+        },
+        {
+          "alt": "Case illuminate di un paese la sera"
+        },
+        {
+          "alt": "Veduta aerea di un campo da calcio tra rocce e mare"
+        }
+      ]
+    },
+    "facts": [
+      {
+        "label": "Comprensorio sciistico"
+      },
+      {
+        "label": "Piste"
+      },
+      {
+        "label": "Impianti"
+      },
+      {
+        "value": "dic–apr",
+        "label": "Stagione invernale"
+      }
+    ],
+    "intro": {
+      "title": "Benvenuti a Steinbach",
+      "text": "Steinbach si trova alla fine di una valle tranquilla, circondata da cime oltre i 3000 metri. In inverno gli impianti portano direttamente dal paese al comprensorio sciistico; in estate da qui partono i sentieri verso laghi alpini, gole e alpeggi. Tutto è raggiungibile a piedi – l’auto resta ferma.",
+      "weatherTitle": "Meteo a Steinbach"
+    },
+    "contact": {
+      "organisation": "Ufficio turistico di Steinbach",
+      "country": "Svizzera",
+      "hours": [
+        "Lun–ven: 08:30–12:00, 13:30–18:00",
+        "Sab: 09:00–12:00",
+        "Da dicembre ad aprile anche dom: 09:00–12:00"
+      ]
+    },
+    "arrival": [
+      {
+        "title": "In treno e autobus",
+        "text": "Ogni ora con l’autopostale dalla stazione a valle, circa 25 minuti di viaggio. La fermata è direttamente in piazza."
+      },
+      {
+        "title": "In auto",
+        "text": "Lungo la strada della valle fino all’ingresso del paese. Autosilo con 300 posti; in inverno portare le catene da neve."
+      },
+      {
+        "title": "In paese",
+        "text": "Steinbach è senza auto. Il bus del paese e lo skibus sono gratuiti e passano ogni 15 minuti."
+      }
+    ],
+    "village": {
+      "title": "Vita del paese e tradizione",
+      "text": "Qui ci si conosce tutti. La domenica suonano le campane, il sabato l’FC gioca sul campo vicino al ruscello – e in Avvento tutto il paese canta con la fisarmonica in piazza.",
+      "items": [
+        {
+          "title": "La chiesa",
+          "text": "Da oltre 300 anni il cuore del paese.",
+          "alt": "Chiesa bianca in legno con alto campanile nella neve"
+        },
+        {
+          "title": "Canti di Natale",
+          "text": "Fisarmonica, vin brulé e canzoni che tutti conoscono.",
+          "alt": "Uomo che suona la fisarmonica"
+        },
+        {
+          "title": "FC Steinbach",
+          "text": "Il campo vicino al ruscello – con la vista più bella del campionato.",
+          "alt": "Prato verde davanti a montagne boscose sotto le nuvole"
+        },
+        {
+          "title": "Mercatino dell’Avvento",
+          "text": "Bancarelle di legno, luce di candele e punch in piazza.",
+          "alt": "Bancarella di legno con luci natalizie la sera"
+        },
+        {
+          "title": "Vecchie case di legno",
+          "text": "Costruite a mano, abitate da generazioni.",
+          "alt": "Baita di legno in un paesaggio innevato"
+        },
+        {
+          "title": "Banda musicale",
+          "text": "Prove il venerdì – ascoltare è espressamente permesso.",
+          "alt": "Musicista che suona la fisarmonica"
+        }
+      ]
+    },
+    "map": {
+      "tiles": [
+        {
+          "attribution": "Immagini satellitari © <a href=\"https://www.esri.com\">Esri</a>, Maxar, Earthstar Geographics, GIS User Community"
+        },
+        {
+          "attribution": "Immagini satellitari © <a href=\"https://www.esri.com\">Esri</a>, Maxar, Earthstar Geographics, GIS User Community"
+        }
+      ]
+    }
+  },
+  "media": {
+    "panoramas": [
+      {
+        "title": "Inverno",
+        "text": "Abeti innevati, lago alpino ghiacciato e luci nelle case di legno."
+      },
+      {
+        "title": "Primavera",
+        "text": "Alberi in fiore, prati fioriti e neve solo sulle cime."
+      },
+      {
+        "title": "Estate",
+        "text": "Verde intenso, acqua limpida per fare il bagno e lunghe serate al lago."
+      },
+      {
+        "title": "Autunno",
+        "text": "Larici dorati, luce calda e la prima neve sulle cime."
+      }
+    ],
+    "gallery": [
+      {
+        "alt": "Chiesa davanti a una montagna innevata",
+        "caption": "La chiesa in inverno"
+      },
+      {
+        "alt": "Paese innevato in un bosco gelato davanti alle montagne",
+        "caption": "Brina sul paese"
+      },
+      {
+        "alt": "Sciatori su una seggiovia al sole",
+        "caption": "In seggiovia verso l’alto"
+      },
+      {
+        "alt": "Bancarella di legno con luci natalizie la sera",
+        "caption": "Mercatino dell’Avvento in piazza"
+      },
+      {
+        "alt": "Baita di legno in un paesaggio innevato",
+        "caption": "Legno, neve e silenzio"
+      },
+      {
+        "alt": "Lago alpino che riflette cime innevate sotto un cielo azzurro",
+        "caption": "Il lago alpino"
+      },
+      {
+        "alt": "Musicista che suona la fisarmonica",
+        "caption": "La musica ne fa parte"
+      },
+      {
+        "alt": "Persone su una pista da sci soleggiata",
+        "caption": "Giornata sulle piste"
+      },
+      {
+        "alt": "Mercatino di Natale con luci e tante persone",
+        "caption": "Luci d’Avvento"
+      },
+      {
+        "alt": "Escursionisti su un sentiero vicino a un lago alpino",
+        "caption": "Escursioni lungo l’acqua"
+      },
+      {
+        "alt": "Veduta aerea di un campo da calcio tra rocce e mare",
+        "caption": "Calcio con vista"
+      },
+      {
+        "alt": "Paese alpino con chiesa davanti a montagne boscose",
+        "caption": "Il paese nella valle"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Una giornata d’inverno a Steinbach",
+        "text": "Dal primo impianto al tramonto sulla terrazza."
+      },
+      {
+        "title": "Lago alpino e gola",
+        "text": "I sentieri più belli intorno al paese."
+      },
+      {
+        "title": "Le piste dall’alto",
+        "text": "Volo con il drone sopra il comprensorio sciistico."
+      }
+    ],
+    "places": [
+      {
+        "title": "Lago alpino",
+        "distance": "20 min a piedi",
+        "kind": "Acqua",
+        "text": "Un lago limpido sotto la vetta. Ghiacciato in inverno e ideale per una passeggiata, d’estate per fare il bagno."
+      },
+      {
+        "title": "Gola di pietra",
+        "distance": "45 min a piedi",
+        "kind": "Pietra",
+        "text": "Una passerella attrezzata attraversa la stretta gola rocciosa – con cascate e, d’inverno, ghiaccioli."
+      },
+      {
+        "title": "Vecchio alpeggio",
+        "distance": "1 h di escursione invernale",
+        "kind": "Legno",
+        "text": "Una baita di legno del XVIII secolo con formaggio d’alpe, zuppa e vista sulla valle."
+      },
+      {
+        "title": "Vetta panoramica",
+        "distance": "15 min in funivia",
+        "kind": "Metallo",
+        "text": "Il ponte sospeso in acciaio a 2600 m offre la vista su 40 cime oltre i quattromila metri."
+      }
+    ]
+  },
+  "map": {
+    "Seeweg zum Bergsee": {
+      "name": "Sentiero del lago alpino",
+      "description": "Comodo anello fino al lago alpino con focolare sulla riva. Battuto anche in inverno.",
+      "duration": "1 h 15 min"
+    },
+    "Panoramaweg zur Alten Alp": {
+      "name": "Sentiero panoramico al Vecchio alpeggio",
+      "description": "Sentiero panoramico lungo la terrazza soleggiata fino al Vecchio alpeggio. Possibilità di ristoro.",
+      "duration": "3 h"
+    },
+    "Schluchtweg": {
+      "name": "Sentiero della gola",
+      "description": "Giù attraverso il bosco fino alla gola di pietra, poi avanti sulla passerella attrezzata.",
+      "duration": "1 h (solo andata)"
+    },
+    "Bachrunde": {
+      "name": "Giro del ruscello",
+      "description": "Anello di corsa pianeggiante e illuminato lungo il ruscello. Ideale al mattino.",
+      "duration": "30 min"
+    },
+    "Waldlauf": {
+      "name": "Corsa nel bosco",
+      "description": "Terreno morbido, salite leggere, tanta ombra d’estate.",
+      "duration": "50 min"
+    },
+    "Talrunde": {
+      "name": "Giro della valle",
+      "description": "Anello asfaltato attraverso la valle, poco traffico. Per e-bike e bici da corsa.",
+      "duration": "1 h 15 min"
+    },
+    "Bike zur Alten Alp": {
+      "name": "In bici al Vecchio alpeggio",
+      "description": "Strada sterrata con 450 metri di dislivello. Consigliata mountain bike o e-MTB.",
+      "duration": "1 h (in salita)"
+    },
+    "Aussichtspunkt Hängebrücke": {
+      "name": "Punto panoramico del ponte sospeso",
+      "description": "Ponte sospeso in acciaio a 2600 m – vista su 40 cime. Raggiungibile in funivia."
+    },
+    "Bergsee": {
+      "name": "Lago alpino",
+      "description": "Lago alpino limpido, ghiacciato in inverno. Focolare e panchine di legno sulla riva."
+    },
+    "Steinschlucht": {
+      "name": "Gola di pietra",
+      "description": "Stretta gola rocciosa con cascate e, d’inverno, ghiaccioli."
+    },
+    "Alte Alp": {
+      "name": "Vecchio alpeggio",
+      "description": "Baita di legno del XVIII secolo con formaggio d’alpe e zuppa."
+    },
+    "Dorfkirche": {
+      "name": "Chiesa del paese",
+      "description": "Chiesa barocca nel centro del paese. Aperta tutti i giorni."
+    },
+    "Sonnenbank am Waldrand": {
+      "name": "Panchina al sole ai margini del bosco",
+      "description": "La panchina più bella del paese: sole serale e vista su tutta la valle."
+    },
+    "Fussballplatz FC Steinbach": {
+      "name": "Campo da calcio dell’FC Steinbach",
+      "description": "Il campo vicino al ruscello. Partite in casa d’estate il sabato alle 16."
+    }
+  }
+}

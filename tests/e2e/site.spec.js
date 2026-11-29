@@ -468,12 +468,13 @@ test('Naturklang ist standardmässig an, startet spätestens beim ersten Tippen,
   await expect(carousel).toHaveAttribute('data-sound-src', '/audio/kirche-voegel.mp3');
   await firstTap(page);
   await expect(carousel).toHaveAttribute('data-sound-state', 'playing', { timeout: 10_000 });
-  await expect(page.locator('[data-sound-caption]')).toHaveText(/Kirchenglocken/);
-  await expect(page.locator('[data-sound-caption]')).not.toContainText('tippen');
+  // Kein Name des Klangs unter dem Karussell
+  await expect(page.locator('[data-sound-caption]')).toBeHidden();
+  await expect(page.locator('.hero')).not.toContainText('Kirchenglocken');
   // Bildwechsel → anderer Klang
   await page.getByRole('button', { name: 'Bild 4 anzeigen' }).click();
   await expect(carousel).toHaveAttribute('data-sound-src', '/audio/kaminfeuer.mp3', { timeout: 10_000 });
-  await expect(page.locator('[data-sound-caption]')).toContainText('Kaminfeuer');
+  await expect(page.locator('.hero')).not.toContainText('Kaminfeuer');
   await expect(btn).toHaveAttribute('aria-pressed', 'true'); // Klick auf Bild-Balken schaltet Ton nicht aus
   expect(errors).toEqual([]);
 });
@@ -932,20 +933,47 @@ test('Drehen des Handys (hoch → quer) wechselt das Karussell-Format ohne Neula
   expect(Number(u.get('w'))).toBeGreaterThan(Number(u.get('h')));
 });
 
-test('Galerie auf der Startseite: Mosaik mit 9 Bildern, Vollbildansicht funktioniert', async ({ page, isMobile }) => {
+test('Galerie auf der Startseite: echtes Mosaik (links/rechts quer, Mitte hoch), Vollbild funktioniert', async ({ page, isMobile }) => {
   await page.goto('/');
-  const items = page.locator('ul.gallery[data-gallery] [data-gallery-item]');
-  await expect(items).toHaveCount(9);
-  // Mosaik: mehrere Spalten
-  const xs = new Set(await items.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().left))));
-  expect(xs.size).toBeGreaterThanOrEqual(isMobile ? 2 : 3);
-  await expect(page.locator('section:has(ul.gallery) a.link-arrow[href="/galerie"]')).toBeVisible();
-  await items.nth(4).scrollIntoViewIfNeeded(); // ein Bild in der Mitte
-  await items.nth(4).click();
+  const mosaic = page.locator('.mosaic[data-gallery]');
+  const items = mosaic.locator('[data-gallery-item]');
+  await expect(items).toHaveCount(8);
+  await mosaic.scrollIntoViewIfNeeded();
+  const boxes = await items.evaluateAll((els) => els.map((e) => {
+    const r = e.getBoundingClientRect();
+    return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), hoch: e.classList.contains('mosaic-item--hoch') };
+  }));
+  const m = await mosaic.boundingBox();
+  for (const b of boxes) {
+    expect(b.w).toBeGreaterThan(40);
+    expect(b.x).toBeGreaterThanOrEqual(m.x - 1);
+    expect(b.x + b.w).toBeLessThanOrEqual(m.x + m.width + 1);
+    if (b.hoch) expect(b.h).toBeGreaterThan(b.w); // Hochformat
+    else expect(b.w).toBeGreaterThan(b.h); // Querformat
+  }
+  // keine Überlappungen
+  for (let a = 0; a < boxes.length; a++) for (let c = a + 1; c < boxes.length; c++) {
+    const A = boxes[a], C = boxes[c];
+    const overlap = A.x < C.x + C.w - 2 && C.x < A.x + A.w - 2 && A.y < C.y + C.h - 2 && C.y < A.y + A.h - 2;
+    expect(overlap, `Bild ${a} und ${c} überlappen`).toBe(false);
+  }
+  if (!isMobile) {
+    const cols = [...new Set(boxes.map((b) => b.x))].sort((p, q) => p - q);
+    expect(cols.length).toBe(3);
+    const mid = boxes.filter((b) => b.x === cols[1]);
+    expect(mid.every((b) => b.hoch)).toBe(true); // Mitte hoch
+    expect(boxes.filter((b) => b.x !== cols[1]).every((b) => !b.hoch)).toBe(true); // links/rechts quer
+    // alle drei Spalten enden gleich hoch
+    const bottom = (x) => Math.max(...boxes.filter((b) => b.x === x).map((b) => b.y + b.h));
+    expect(Math.abs(bottom(cols[0]) - bottom(cols[1]))).toBeLessThan(4);
+    expect(Math.abs(bottom(cols[2]) - bottom(cols[1]))).toBeLessThan(4);
+  }
+  await expect(page.locator('section:has(.mosaic) a.link-arrow[href="/galerie"]')).toBeVisible();
+  await items.nth(1).click();
   const dialog = page.locator('[data-lightbox]');
   await expect(dialog).toBeVisible();
-  await expect(dialog.locator('[data-lightbox-count]')).toHaveText('5 / 9');
-  await dialog.getByRole('button', { name: 'Schliessen' }).click();
+  await expect(dialog.locator('[data-lightbox-count]')).toHaveText('2 / 8');
+  await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
 });
 
@@ -1015,22 +1043,6 @@ for (const [w, h] of [[320, 640], [360, 780], [390, 844], [600, 960], [767, 1024
   });
 }
 
-/* ---------- Wetter nutzt auf grossen Bildschirmen den Platz ---------- */
-test('Wetter auf grossem Bildschirm: links aktuell, rechts 7 Tage, volle Breite', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'nur grosser Bildschirm');
-  await page.setViewportSize({ width: 1920, height: 1080 });
-  await page.goto('/');
-  const card = page.locator('[data-weather]');
-  await expect(card).toBeVisible();
-  const c = await card.boundingBox();
-  const main = await card.locator('.weather-main').boundingBox();
-  const table = await card.locator('table[data-w-forecast]').boundingBox();
-  const facts = await page.locator('.facts-grid').boundingBox();
-  expect(c.width).toBeGreaterThan(facts.width - 4); // ganze Breite
-  expect(table.x).toBeGreaterThan(main.x + main.width); // Tabelle rechts daneben
-  expect(Math.abs(table.y - c.y)).toBeLessThan(80); // oben auf gleicher Höhe
-  await expect(card.locator('tbody tr')).toHaveCount(8);
-});
 
 test('Naturklang: Bild antippen und gleich danach "aus" – das Ausschalten wird nicht verschluckt', async ({ page }) => {
   await page.goto('/');
@@ -1060,4 +1072,136 @@ test('Naturklang: Status "playing" erst, wenn der Klang wirklich läuft (Datei g
   await expect(page.locator('[data-carousel]')).toHaveAttribute('data-sound-state', 'playing', { timeout: 10_000 });
   // Jeder "playing"-Zustand hat eine geladene Datei
   for (const st of states.filter((x) => x.startsWith('playing'))) expect(st).toMatch(/\.mp3$/);
+});
+
+/* ---------- Sichtbare Karten: Tablet 2½, Computer 3½ (360° unverändert) ---------- */
+for (const [w, h, visible] of [[900, 900, 2.5], [1280, 800, 3.5], [1920, 1080, 3.5]]) {
+  test(`Breite ${w}px: ${visible} Karten sichtbar, Pfeil rechts blättert weiter`, async ({ page, isMobile }) => {
+    test.skip(isMobile, 'im Desktop-Browser simuliert');
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto('/');
+    for (const label of ['Ausflugsziele', 'Dorfleben & Tradition', 'Aktuelle Beiträge']) {
+      const row = page.getByRole('region', { name: label, exact: true });
+      await row.scrollIntoViewIfNeeded();
+      const seen = await row.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        const left = box.left + parseFloat(getComputedStyle(el).paddingLeft);
+        const right = Math.min(box.right, document.documentElement.clientWidth);
+        let sum = 0;
+        for (const k of el.children) {
+          const r = k.getBoundingClientRect();
+          sum += Math.max(0, Math.min(r.right, right) - Math.max(r.left, left)) / r.width;
+        }
+        return sum;
+      });
+      expect(Math.abs(seen - visible), `${label}: ${seen.toFixed(2)} sichtbar`).toBeLessThan(0.35);
+      const next = page.locator('[data-row-wrap]').filter({ has: row }).locator('[data-row-next]');
+      await expect(next).toBeEnabled();
+    }
+    // Dorfleben: 3 echte Karten + "Alle ansehen"
+    await expect(page.locator('[aria-label="Dorfleben & Tradition"] .village-card')).toHaveCount(3);
+    // Aktuelles: 4 Beiträge + "Alle ansehen"
+    await expect(page.locator('[aria-label="Aktuelle Beiträge"] .article-card')).toHaveCount(4);
+    // 360°-Reihe unverändert: 4 Karten + "Alle ansehen" fast ganz sichtbar
+    if (w >= 1080) {
+      const pano = page.getByRole('region', { name: '360°-Ansicht wählen', exact: true });
+      const cw = await pano.locator('.pano-card').first().evaluate((e) => e.getBoundingClientRect().width);
+      const rw = await pano.evaluate((e) => e.clientWidth - 2 * parseFloat(getComputedStyle(e).paddingLeft));
+      expect(rw / cw).toBeGreaterThan(4.1);
+    }
+  });
+}
+
+/* ---------- Wetter am Computer: heute über die ganze Breite, darunter 7 Tage als Spalten ---------- */
+for (const w of [1024, 1280, 1920]) {
+  test(`Wetter am Computer (${w}px): heute oben über die ganze Zeile, 7 Tage nebeneinander`, async ({ page, isMobile }) => {
+    test.skip(isMobile, 'nur Computer');
+    await page.setViewportSize({ width: w, height: 1000 });
+    await page.goto('/');
+    const card = page.locator('[data-weather]');
+    await card.scrollIntoViewIfNeeded();
+    const c = await card.boundingBox();
+    const intro = await page.locator('.intro-grid').boundingBox();
+    expect(Math.abs(c.width - intro.width)).toBeLessThan(2); // ganze Breite genutzt
+    // Aktuelles Wetter und Kennzahlen nebeneinander
+    const main = await card.locator('.weather-main').boundingBox();
+    const meta = await card.locator('.weather-meta').boundingBox();
+    expect(meta.x).toBeGreaterThan(main.x + main.width);
+    expect(Math.abs(meta.y + meta.height / 2 - (main.y + main.height / 2))).toBeLessThan(40);
+    const rows = card.locator('tbody tr');
+    await expect(rows).toHaveCount(8);
+    const today = await rows.nth(0).boundingBox();
+    const tbody = await card.locator('tbody').boundingBox();
+    expect(Math.abs(today.width - tbody.width)).toBeLessThan(2); // heute: ganze Zeile
+    const boxes = [];
+    for (let i = 1; i < 8; i++) boxes.push(await rows.nth(i).boundingBox());
+    for (const b of boxes) {
+      expect(b.y).toBeGreaterThan(today.y + today.height - 1); // unter "heute"
+      expect(Math.abs(b.y - boxes[0].y)).toBeLessThan(1); // alle in einer Reihe
+      expect(Math.abs(b.width - boxes[0].width)).toBeLessThan(1.5); // gleich breit
+    }
+    for (let i = 1; i < 7; i++) expect(boxes[i].x).toBeGreaterThan(boxes[i - 1].x + boxes[i - 1].width - 1); // nebeneinander
+    expect(boxes[6].x + boxes[6].width).toBeLessThanOrEqual(tbody.x + tbody.width + 1);
+    // Heute ist grösser hervorgehoben
+    const fs = (sel) => card.locator(sel).evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+    expect(await fs('tr.is-today .forecast-day')).toBeGreaterThan(await fs('tbody tr:nth-child(2) .forecast-day'));
+    expect(await fs('tr.is-today .forecast-max')).toBeGreaterThan(await fs('tbody tr:nth-child(2) .forecast-max'));
+    // In jeder Spalte: Wochentag ausgeschrieben, Wetter, Min. und Max.
+    await expect(rows.nth(1).locator('.forecast-dayname-long')).toHaveText('Donnerstag');
+    await expect(rows.nth(1).locator('.forecast-dayname-long')).toBeVisible();
+    await expect(rows.nth(1).locator('.forecast-dayname')).toBeHidden();
+    await expect(rows.nth(1).locator('.forecast-desc')).toHaveText('Bewölkt');
+    await expect(rows.nth(1).locator('.forecast-min')).toHaveText('−6°');
+    await expect(rows.nth(1).locator('.forecast-max')).toHaveText('1°');
+    const label = await rows.nth(1).locator('.forecast-min').evaluate((e) => getComputedStyle(e, '::before').content);
+    expect(label).toContain('Min.');
+    // Kein Text ragt aus seiner Spalte
+    const over = await card.locator('tbody tr').evaluateAll((trs) => trs.filter((tr) => tr.scrollWidth > tr.clientWidth + 1).length);
+    expect(over).toBe(0);
+    // Tabellen-Semantik bleibt für Screenreader erhalten
+    await expect(page.getByRole('table', { name: 'Heute und die nächsten 7 Tage' })).toBeVisible();
+    await expect(page.getByRole('row')).toHaveCount(9);
+    await expect(page.getByRole('columnheader')).toHaveCount(4);
+  });
+}
+
+test('Wetter am Handy unverändert: eine Zeile pro Tag untereinander, Tabellenkopf sichtbar', async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 900 });
+  await page.goto('/');
+  const card = page.locator('[data-weather]');
+  await card.scrollIntoViewIfNeeded();
+  await expect(card.locator('thead')).toBeVisible();
+  const rows = card.locator('tbody tr');
+  await expect(rows).toHaveCount(8);
+  let prev = await rows.nth(0).boundingBox();
+  const tbody = await card.locator('tbody').boundingBox();
+  for (let i = 1; i < 8; i++) {
+    const b = await rows.nth(i).boundingBox();
+    expect(b.y).toBeGreaterThanOrEqual(prev.y + prev.height - 1);
+    expect(Math.abs(b.width - tbody.width)).toBeLessThan(2);
+    prev = b;
+  }
+  await expect(rows.nth(1).locator('.forecast-dayname')).toHaveText('Do');
+  await expect(rows.nth(1).locator('.forecast-dayname-long')).toBeHidden();
+  // Kennzahlen weiter unter dem aktuellen Wetter
+  const main = await card.locator('.weather-main').boundingBox();
+  const meta = await card.locator('.weather-meta').boundingBox();
+  expect(meta.y).toBeGreaterThan(main.y + main.height - 1);
+});
+
+test('Naturklang: unter dem Karussell steht nie der Name des Klangs', async ({ page }) => {
+  await page.goto('/');
+  const labels = await page.locator('[data-slide]').evaluateAll((els) => els.map((e) => e.dataset.soundLabel));
+  const check = async () => {
+    const txt = await page.locator('.hero').innerText();
+    for (const l of labels) expect(txt).not.toContain(l);
+  };
+  await check();
+  await firstTap(page);
+  await expect(page.locator('[data-carousel]')).toHaveAttribute('data-sound-state', 'playing', { timeout: 10_000 });
+  await check();
+  for (const n of [2, 3, 4, 5]) {
+    await page.getByRole('button', { name: `Bild ${n} anzeigen` }).click();
+    await check();
+  }
 });

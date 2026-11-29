@@ -1,0 +1,292 @@
+{
+  "site": {
+    "tagline": "Pueblo de esquí en los Alpes",
+    "description": "Steinbach, un tranquilo pueblo de esquí a 1450 m de altitud. Pistas, lagos de montaña y excursiones, panoramas de 360°, imágenes y noticias del pueblo.",
+    "hero": {
+      "eyebrow": "1450 m de altitud · Alpes",
+      "title": "Piedra, agua, madera. Y mucha nieve.",
+      "text": "Un pueblo que no necesita explicación. Pistas anchas por la mañana, lagos de montaña tranquilos por la tarde y luz en las casas de madera al anochecer.",
+      "slides": [
+        {
+          "alt": "Pueblo alpino con iglesia frente a montañas boscosas"
+        },
+        {
+          "alt": "Esquiadores bajando por una pista nevada bajo el sol"
+        },
+        {
+          "alt": "Montañas nevadas reflejadas en un tranquilo lago de montaña"
+        },
+        {
+          "alt": "Casas iluminadas de un pueblo al anochecer"
+        },
+        {
+          "alt": "Vista aérea de un campo de fútbol entre rocas y el mar"
+        }
+      ]
+    },
+    "facts": [
+      {
+        "label": "Estación de esquí"
+      },
+      {
+        "label": "Pistas"
+      },
+      {
+        "label": "Remontes"
+      },
+      {
+        "value": "dic–abr",
+        "label": "Temporada de invierno"
+      }
+    ],
+    "intro": {
+      "title": "Bienvenidos a Steinbach",
+      "text": "Steinbach se encuentra al final de un valle tranquilo, rodeado de cumbres de más de 3000 metros. En invierno, los remontes salen directamente del pueblo hacia la estación de esquí; en verano, desde aquí parten senderos hacia lagos de montaña, gargantas y pastos alpinos. Todo está a pie: el coche se queda aparcado.",
+      "weatherTitle": "El tiempo en Steinbach"
+    },
+    "contact": {
+      "organisation": "Oficina de Turismo de Steinbach",
+      "country": "Suiza",
+      "hours": [
+        "Lu–vi: 08:30–12:00, 13:30–18:00",
+        "Sá: 09:00–12:00",
+        "De diciembre a abril también do: 09:00–12:00"
+      ]
+    },
+    "arrival": [
+      {
+        "title": "En tren y autobús",
+        "text": "Cada hora en autobús postal desde la estación del valle, unos 25 minutos de trayecto. La parada está en la misma plaza del pueblo."
+      },
+      {
+        "title": "En coche",
+        "text": "Por la carretera del valle hasta la entrada del pueblo. Aparcamiento con 300 plazas; en invierno lleva cadenas para la nieve."
+      },
+      {
+        "title": "En el pueblo",
+        "text": "Steinbach no tiene coches. El autobús del pueblo y el autobús de esquí son gratuitos y pasan cada 15 minutos."
+      }
+    ],
+    "village": {
+      "title": "Vida en el pueblo y tradición",
+      "text": "Aquí todos se conocen. Los domingos suenan las campanas, los sábados juega el FC en el campo junto al arroyo y en Adviento todo el pueblo canta con acordeón en la plaza.",
+      "items": [
+        {
+          "title": "La iglesia",
+          "text": "El corazón del pueblo desde hace más de 300 años.",
+          "alt": "Iglesia blanca de madera con una torre alta en la nieve"
+        },
+        {
+          "title": "Canto navideño",
+          "text": "Acordeón, vino caliente y canciones que todos conocen.",
+          "alt": "Hombre tocando el acordeón"
+        },
+        {
+          "title": "FC Steinbach",
+          "text": "El campo junto al arroyo, con las mejores vistas de la liga.",
+          "alt": "Prado verde frente a montañas boscosas bajo las nubes"
+        },
+        {
+          "title": "Mercado de Adviento",
+          "text": "Puestos de madera, luz de velas y ponche en la plaza del pueblo.",
+          "alt": "Puesto de madera con luces navideñas al anochecer"
+        },
+        {
+          "title": "Casas antiguas de madera",
+          "text": "Construidas a mano, habitadas durante generaciones.",
+          "alt": "Cabaña de madera en un paisaje nevado"
+        },
+        {
+          "title": "Banda de música",
+          "text": "Ensayos los viernes: se invita expresamente a escuchar.",
+          "alt": "Músico tocando el acordeón"
+        }
+      ]
+    },
+    "map": {
+      "tiles": [
+        {
+          "attribution": "Imágenes © <a href=\"https://www.esri.com\">Esri</a>, Maxar, Earthstar Geographics, GIS User Community"
+        },
+        {
+          "attribution": "Imágenes © <a href=\"https://www.esri.com\">Esri</a>, Maxar, Earthstar Geographics, GIS User Community"
+        }
+      ]
+    }
+  },
+  "media": {
+    "panoramas": [
+      {
+        "title": "Invierno",
+        "text": "Abetos nevados, un lago de montaña helado y luz en las casas de madera."
+      },
+      {
+        "title": "Primavera",
+        "text": "Árboles en flor, prados floridos y nieve solo en las cumbres."
+      },
+      {
+        "title": "Verano",
+        "text": "Verde intenso, agua cristalina para bañarse y largas tardes junto al lago."
+      },
+      {
+        "title": "Otoño",
+        "text": "Alerces dorados, luz cálida y la primera nieve en las cumbres."
+      }
+    ],
+    "gallery": [
+      {
+        "alt": "Iglesia frente a una montaña nevada",
+        "caption": "La iglesia en invierno"
+      },
+      {
+        "alt": "Pueblo nevado en un bosque helado frente a las montañas",
+        "caption": "Escarcha sobre el pueblo"
+      },
+      {
+        "alt": "Esquiadores en un telesilla al sol",
+        "caption": "Subiendo en telesilla"
+      },
+      {
+        "alt": "Puesto de madera con luces navideñas al anochecer",
+        "caption": "Mercado de Adviento en la plaza"
+      },
+      {
+        "alt": "Cabaña de madera en un paisaje nevado",
+        "caption": "Madera, nieve y silencio"
+      },
+      {
+        "alt": "Lago de montaña que refleja cumbres nevadas bajo un cielo azul",
+        "caption": "El lago de montaña"
+      },
+      {
+        "alt": "Músico tocando el acordeón",
+        "caption": "La música forma parte de todo"
+      },
+      {
+        "alt": "Gente en una pista de esquí soleada",
+        "caption": "Día de pistas"
+      },
+      {
+        "alt": "Mercado navideño con luces y mucha gente",
+        "caption": "Luces de Adviento"
+      },
+      {
+        "alt": "Excursionistas en un camino junto a un lago de montaña",
+        "caption": "Senderismo junto al agua"
+      },
+      {
+        "alt": "Vista aérea de un campo de fútbol entre rocas y el mar",
+        "caption": "Fútbol con vistas"
+      },
+      {
+        "alt": "Pueblo alpino con iglesia frente a montañas boscosas",
+        "caption": "El pueblo en el valle"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Un día de invierno en Steinbach",
+        "text": "Del primer remonte a la puesta de sol en la terraza."
+      },
+      {
+        "title": "Lago de montaña y garganta",
+        "text": "Los caminos más bonitos alrededor del pueblo."
+      },
+      {
+        "title": "Las pistas desde arriba",
+        "text": "Vuelo de dron sobre la estación de esquí."
+      }
+    ],
+    "places": [
+      {
+        "title": "Lago de montaña",
+        "distance": "20 min a pie",
+        "kind": "Agua",
+        "text": "Un lago cristalino bajo la cumbre. Helado en invierno e ideal para pasear; en verano, para bañarse."
+      },
+      {
+        "title": "Garganta de piedra",
+        "distance": "45 min a pie",
+        "kind": "Piedra",
+        "text": "Una pasarela asegurada atraviesa la estrecha garganta rocosa, con cascadas y carámbanos en invierno."
+      },
+      {
+        "title": "Cabaña alpina antigua",
+        "distance": "1 h de caminata invernal",
+        "kind": "Madera",
+        "text": "Una cabaña de madera del siglo XVIII con queso de montaña, sopa y vistas al valle."
+      },
+      {
+        "title": "Cumbre mirador",
+        "distance": "15 min en teleférico",
+        "kind": "Metal",
+        "text": "El puente colgante de acero a 2600 m ofrece vistas de 40 cumbres de más de cuatro mil metros."
+      }
+    ]
+  },
+  "map": {
+    "Seeweg zum Bergsee": {
+      "name": "Sendero al lago de montaña",
+      "description": "Cómoda ruta circular al lago de montaña con zona de fuego en la orilla. También preparada en invierno.",
+      "duration": "1 h 15 min"
+    },
+    "Panoramaweg zur Alten Alp": {
+      "name": "Sendero panorámico a la Cabaña Antigua",
+      "description": "Ruta con vistas por la terraza soleada hasta la Cabaña Antigua. Posibilidad de comer.",
+      "duration": "3 h"
+    },
+    "Schluchtweg": {
+      "name": "Sendero de la garganta",
+      "description": "Bajando por el bosque hasta la garganta de piedra y después por la pasarela asegurada.",
+      "duration": "1 h (solo ida)"
+    },
+    "Bachrunde": {
+      "name": "Circuito del arroyo",
+      "description": "Circuito llano e iluminado para correr junto al arroyo. Ideal por la mañana.",
+      "duration": "30 min"
+    },
+    "Waldlauf": {
+      "name": "Carrera por el bosque",
+      "description": "Suelo forestal blando, subidas suaves y mucha sombra en verano.",
+      "duration": "50 min"
+    },
+    "Talrunde": {
+      "name": "Circuito del valle",
+      "description": "Circuito asfaltado por el valle con poco tráfico. Para bicicletas eléctricas y de carretera.",
+      "duration": "1 h 15 min"
+    },
+    "Bike zur Alten Alp": {
+      "name": "En bici a la Cabaña Antigua",
+      "description": "Pista de grava con 450 metros de desnivel. Se recomienda bicicleta de montaña o e-MTB.",
+      "duration": "1 h (subida)"
+    },
+    "Aussichtspunkt Hängebrücke": {
+      "name": "Mirador del puente colgante",
+      "description": "Puente colgante de acero a 2600 m, con vistas a 40 cumbres. Accesible en teleférico."
+    },
+    "Bergsee": {
+      "name": "Lago de montaña",
+      "description": "Lago de montaña cristalino, helado en invierno. Zona de fuego y bancos de madera en la orilla."
+    },
+    "Steinschlucht": {
+      "name": "Garganta de piedra",
+      "description": "Estrecha garganta rocosa con cascadas y carámbanos en invierno."
+    },
+    "Alte Alp": {
+      "name": "Cabaña alpina antigua",
+      "description": "Cabaña de madera del siglo XVIII con queso de montaña y sopa."
+    },
+    "Dorfkirche": {
+      "name": "Iglesia del pueblo",
+      "description": "Iglesia barroca en el centro del pueblo. Abierta todos los días."
+    },
+    "Sonnenbank am Waldrand": {
+      "name": "Banco al sol junto al bosque",
+      "description": "El banco más bonito del pueblo: sol de tarde y vistas a todo el valle."
+    },
+    "Fussballplatz FC Steinbach": {
+      "name": "Campo de fútbol del FC Steinbach",
+      "description": "El campo junto al arroyo. Partidos en casa los sábados de verano a las 16:00."
+    }
+  }
+}

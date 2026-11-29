@@ -23,6 +23,24 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/* Kyrillisch (Русский) – Chinesisch nutzt die Systemschrift des Geräts */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/inter-cyrillic-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/inter-cyrillic-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
 :root {
   /* Farben */
   --paper: #f7f6f3;      /* Schnee / Papier, leicht warm */
@@ -61,7 +79,7 @@
   --max: 1200px;
   --header: 64px;
 
-  --font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', Arial, sans-serif;
   color-scheme: light;
 }
 @media (min-width: 640px) {
@@ -175,8 +193,38 @@ main { display: block; outline: none; }
 .nav a:hover { background: var(--stone); color: var(--ink); }
 .nav a[aria-current='page'] { background: var(--ink); color: var(--on-ink); }
 
+/* Rechts oben: Sprachauswahl links neben dem Menü-Knopf (am Computer ganz rechts nach dem Menü) */
+.header-tools { display: flex; align-items: center; gap: 8px; flex: none; }
+.lang { position: relative; }
+.lang-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 10px 0 12px;
+  border: 1px solid var(--line); background: var(--surface); border-radius: var(--pill);
+  cursor: pointer; list-style: none; font-size: .88rem; font-weight: 600; letter-spacing: .02em; user-select: none;
+}
+.lang-btn::-webkit-details-marker { display: none; }
+.lang-btn::marker { content: ''; }
+.lang-btn .icon:last-child { color: var(--muted); transition: transform .2s; }
+.lang[open] .lang-btn .icon:last-child { transform: rotate(180deg); }
+.lang-btn:hover { background: var(--stone); }
+.lang-menu {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 1001;
+  min-width: 210px; margin: 0; padding: 6px; list-style: none;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow);
+  max-height: calc(100dvh - var(--header) - 16px); overflow-y: auto;
+}
+.lang-menu a {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 44px; padding: 8px 12px; border-radius: var(--r-sm); text-decoration: none; color: var(--ink-2);
+}
+.lang-menu a:hover { background: var(--stone); color: var(--ink); }
+.lang-menu a[aria-current='true'] { background: var(--ink); color: var(--on-ink); }
+.lang-menu-code { font-size: .75rem; font-weight: 600; letter-spacing: .06em; opacity: .7; }
+@media (max-width: 359px) { .lang-btn { padding: 0 8px 0 10px; gap: 4px; } .header-inner { gap: 10px; } .logo { gap: 8px; } }
+
 /* Ab Laptop: Menü in einer Zeile */
 @media (min-width: 960px) {
+  .header-tools { order: 3; }
+  .nav { order: 2; margin-left: auto; }
   .nav-toggle { display: none; }
   .nav { position: static; display: block; background: none; border: 0; padding: 0; max-height: none; overflow: visible; }
   .nav ul { flex-direction: row; gap: 4px; }
@@ -374,15 +422,8 @@ main { display: block; outline: none; }
   .forecast-icon { display: none; }
 }
 /* Wie am Handy: Text und Wetter untereinander (auf allen Bildschirmen) */
-/* Grosse Bildschirme: Wetter nutzt die volle Breite – links "jetzt", rechts die 7-Tage-Tabelle */
-@media (min-width: 960px) {
-  .weather { grid-template-columns: minmax(240px, 1fr) minmax(0, 1.9fr); column-gap: 48px; align-content: start; padding: 32px 36px; }
-  .weather > .eyebrow, .weather > .weather-main, .weather > .weather-meta, .weather > .weather-source { grid-column: 1; }
-  .weather > .weather-sub { grid-column: 2; grid-row: 1; margin-top: 0; }
-  .weather > .forecast { grid-column: 2; grid-row: 2 / span 4; align-self: start; }
-  .weather-meta { grid-template-columns: 1fr 1fr 1fr; }
-  .weather-temp { font-size: 3.6rem; }
-}
+/* Wetter: wie am Handy (eine Spalte), auf grösseren Bildschirmen waagrecht zentriert */
+.intro-grid .weather { width: 100%; max-width: 760px; justify-self: center; }
 
 .weather { display: grid; gap: 4px; background: var(--surface); }
 .weather .eyebrow { color: var(--wood); margin-bottom: 4px; }
@@ -400,6 +441,7 @@ main { display: block; outline: none; }
 .forecast .num { text-align: right; width: 3.2rem; padding-left: 8px; }
 .forecast-day { width: 4.6rem; font-weight: 600 !important; }
 .forecast-date { display: block; font-size: .75rem; font-weight: 400; color: var(--muted); }
+.forecast-dayname-long { display: none; }
 .forecast-wx-inner { display: flex; align-items: center; gap: 10px; }
 .forecast-icon { display: inline-flex; flex: none; color: var(--ink-2); }
 .forecast-text { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
@@ -413,6 +455,58 @@ main { display: block; outline: none; }
 .forecast tr.is-today + tr th, .forecast tr.is-today + tr td { border-top-color: transparent; }
 
 .weather-source { font-size: .78rem; color: var(--muted); margin: 12px 0 0; }
+
+/* Computer: volle Breite – heute gross in einer ganzen Zeile, darunter die nächsten 7 Tage als Spalten.
+   (Handy und Tablet bleiben unverändert: Tabelle mit einer Zeile pro Tag.) */
+@media (min-width: 960px) {
+  .intro-grid .weather { max-width: none; }
+  .weather.panel { grid-template-columns: auto minmax(0, 1fr); column-gap: 48px; align-items: center; padding: 32px 36px; }
+  .weather > .eyebrow, .weather-sub, .weather .forecast, .weather-source { grid-column: 1 / -1; }
+  .weather-main { gap: 18px; }
+  .weather-main .weather-icon .icon { width: 56px; height: 56px; }
+  .weather-temp { font-size: 4rem; }
+  .weather-text { font-size: 1.1rem; }
+  .weather-meta { margin: 0; padding: 0 0 0 48px; border-top: 0; border-left: 1px solid var(--line); gap: 24px; }
+  .weather-meta dt { font-size: .82rem; }
+  .weather-meta dd { font-size: 1.25rem; }
+  .weather-sub { margin-top: 26px; margin-bottom: 10px; }
+
+  /* Spaltenköpfe nur für Screenreader (die Tabellen-Rollen sind im HTML gesetzt) */
+  .forecast thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .forecast tbody { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+  .forecast tr {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; column-gap: 10px; row-gap: 10px;
+    padding: 16px 10px 14px; border: 1px solid var(--line); border-radius: var(--r); text-align: center; min-width: 0;
+  }
+  .forecast th, .forecast td, .forecast tr.is-today th, .forecast tr.is-today td { display: block; padding: 0; border: 0; background: none; border-radius: 0; width: auto; min-width: 0; }
+  .forecast tr.is-today + tr th, .forecast tr.is-today + tr td { border-top-color: transparent; }
+  .forecast .forecast-day { grid-column: 1 / -1; text-align: center; }
+  .forecast-dayname { display: none; }
+  .forecast-dayname-long { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .forecast .forecast-wx { grid-column: 1 / -1; align-self: start; }
+  .forecast-wx-inner { flex-direction: column; gap: 8px; text-align: center; }
+  .forecast-wx-inner .icon { width: 32px; height: 32px; }
+  .forecast-text { align-items: center; overflow-wrap: anywhere; }
+  .forecast .num { width: auto; padding: 0; font-size: 1.1rem; }
+  .forecast .forecast-min { text-align: right; }
+  .forecast .forecast-max { text-align: left; }
+  .forecast .num::before { content: attr(data-label) / ''; display: block; font-size: .7rem; font-weight: 400; color: var(--muted); }
+
+  /* Heute: hervorgehoben über die ganze Breite */
+  .forecast tr.is-today {
+    grid-column: 1 / -1; grid-template-columns: 10rem minmax(0, 1fr) 5rem 5rem; grid-template-rows: auto;
+    align-items: center; column-gap: 24px; padding: 18px 28px; border-color: transparent; background: var(--stone); text-align: left;
+  }
+  .forecast tr.is-today .forecast-day { grid-column: auto; text-align: left; font-size: 1.35rem; letter-spacing: -0.01em; }
+  .forecast tr.is-today .forecast-date { font-size: .85rem; }
+  .forecast tr.is-today .forecast-wx { grid-column: auto; align-self: center; }
+  .forecast tr.is-today .forecast-wx-inner { flex-direction: row; gap: 14px; text-align: left; }
+  .forecast tr.is-today .forecast-wx-inner .icon { width: 40px; height: 40px; }
+  .forecast tr.is-today .forecast-text { align-items: flex-start; }
+  .forecast tr.is-today .forecast-desc { font-size: 1.15rem; }
+  .forecast tr.is-today .forecast-precip { font-size: .9rem; }
+  .forecast tr.is-today .num { font-size: 1.6rem; text-align: right; }
+}
 
 /* ---------- Abschnitts-Kopf ---------- */
 .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 32px; margin-bottom: 20px; flex-wrap: wrap; }
@@ -479,8 +573,39 @@ main { display: block; outline: none; }
 }
 /* Reihen bleiben auch auf grösseren Bildschirmen eine wischbare Reihe – die nächste Karte schaut hervor */
 .grid.grid--scroll { grid-template-columns: none; }
-@media (min-width: 640px) { .grid.grid--scroll { grid-auto-columns: calc((100% - 2 * var(--gutter) - 20px) / 2.25); } }
-@media (min-width: 1080px) { .grid.grid--scroll { grid-auto-columns: calc((100% - 2 * var(--gutter) - 80px) / 4.35); } }
+/* Sichtbar: Tablet 2½ Karten, Computer 3½ Karten – die halbe Karte zeigt: es geht weiter (Pfeil rechts) */
+@media (min-width: 640px) { .grid.grid--scroll { grid-auto-columns: calc((100% - 2 * var(--gutter) - 2 * 20px) / 2.5); } }
+@media (min-width: 1080px) { .grid.grid--scroll { grid-auto-columns: calc((100% - 2 * var(--gutter) - 3 * 20px) / 3.5); } }
+/* 360°-Reihe bleibt wie bisher */
+@media (min-width: 640px) { .grid.grid--scroll.pano-cards { grid-auto-columns: calc((100% - 2 * var(--gutter) - 20px) / 2.25); } }
+@media (min-width: 1080px) { .grid.grid--scroll.pano-cards { grid-auto-columns: calc((100% - 2 * var(--gutter) - 80px) / 4.35); } }
+/* Galerie-Mosaik */
+.mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mosaic-item { display: block; overflow: hidden; border-radius: var(--r-sm); background: var(--stone); cursor: zoom-in; }
+.mosaic-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.mosaic-item:hover img { transform: scale(1.03); }
+.mosaic-item--quer { aspect-ratio: 3 / 2; }
+.mosaic-item--hoch { aspect-ratio: 4 / 5; }
+.mosaic .m1, .mosaic .m6 { grid-column: span 2; }
+@media (min-width: 768px) {
+  /* Links 3 quer | Mitte 2 hoch | rechts 3 quer – Spaltenbreiten so, dass alle drei Spalten gleich hoch sind */
+  .mosaic {
+    container-type: inline-size; gap: 16px;
+    grid-template-columns: 1fr 0.8fr 1fr;
+    grid-template-rows: repeat(6, calc(((100cqw - 32px) / 2.8 * 2 / 3 - 16px) / 2));
+    row-gap: 16px;
+  }
+  .mosaic-item { border-radius: var(--r); aspect-ratio: auto; }
+  .mosaic .m1, .mosaic .m6 { grid-column: auto; }
+  .mosaic .m1 { grid-area: 1 / 1 / span 2 / 2; }
+  .mosaic .m4 { grid-area: 3 / 1 / span 2 / 2; }
+  .mosaic .m5 { grid-area: 5 / 1 / span 2 / 2; }
+  .mosaic .m2 { grid-area: 1 / 2 / span 3 / 3; }
+  .mosaic .m3 { grid-area: 4 / 2 / span 3 / 3; }
+  .mosaic .m6 { grid-area: 1 / 3 / span 2 / 4; }
+  .mosaic .m7 { grid-area: 3 / 3 / span 2 / 4; }
+  .mosaic .m8 { grid-area: 5 / 3 / span 2 / 4; }
+}
 /* Galerie-Karte in der Reihe */
 .gallery-card { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: var(--r); }
 .gallery-card img { width: 100%; height: 100%; object-fit: cover; }
