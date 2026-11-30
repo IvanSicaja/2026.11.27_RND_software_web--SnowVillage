@@ -52,7 +52,7 @@ git status
 git log --oneline
 
 git commit -m "
-v0.2.0
+v0.2.0 - .exe release | gamma
 
 ### TODOs / To Fix
 
