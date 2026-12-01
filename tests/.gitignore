@@ -1,0 +1,11 @@
+# Testergebnisse und Abhängigkeiten (werden beim Testen neu erzeugt)
+node_modules/
+test-results/
+results/
+playwright-report/
+__pycache__/
+.pytest_cache/
+*.pyc
+report.html
+log.html
+output.xml

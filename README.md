@@ -12,10 +12,10 @@ Welcher Ordner wofür ist: siehe [directory-structure-explained.md](directory-st
 
 ## Starten
 
-Voraussetzung: Node.js 20 oder neuer. Alle Befehle im Ordner **`main/`** ausführen:
+Voraussetzung: Node.js 20 oder neuer. Alle Befehle im Ordner **`main/web/`** ausführen:
 
 ```bash
-cd main
+cd main/web
 npm install
 npm start          # http://localhost:3000
 npm run dev        # mit automatischem Neustart bei Änderungen
@@ -53,7 +53,7 @@ und funktioniert auch ohne JavaScript.
 - **Wo stehen die Texte?**
   | Was | Datei |
   |---|---|
-  | Menü, Knöpfe, Überschriften, Hinweise, Wettertexte | `main/locales/<sprache>.json` (alle 8 Dateien haben dieselben Schlüssel) |
+  | Menü, Knöpfe, Überschriften, Hinweise, Wettertexte | `main/web/locales/<sprache>.json` (alle 8 Dateien haben dieselben Schlüssel) |
   | Inhalte (Startbild, Dorfleben, Galerie, Orte, Anreise …) | `data/translations/<sprache>.json` – gleiche Struktur wie `site.json` / `media.json`, nur die Texte |
   | Routen auf der Karte | `data/translations/<sprache>.json` → `map` → deutscher Routenname als Schlüssel |
   | Blog-Beitrag | gleicher Dateiname + Kürzel, z. B. `2026-11-01-saisonstart.en.md` (Datum, Bild und Adresse übernimmt er vom deutschen Beitrag) |
@@ -137,7 +137,7 @@ Ein Google-API-Schlüssel ist **nicht nötig** und es entstehen **keine Kosten**
    Name und Beschreibung eintragen – sie erscheinen später in der Website.
    *Tipp:* Fertige Touren aus Komoot, Strava oder Garmin lassen sich als GPX in eine Ebene importieren.
 4. Menü **⋮ → „In KML/KMZ exportieren“** → Häkchen bei **„Als KML-Datei exportieren (statt KMZ)“** → Download.
-5. Im Ordner `main/`:
+5. Im Ordner `main/web/`:
 
    ```bash
    npm run karte -- C:\Users\Name\Downloads\Steinbach.kml
@@ -209,7 +209,7 @@ Die **5 Bilder im Karussell** stehen in `data/site.json` unter `hero.slides`.
 ### Eigene Fotos
 
 1. Fotos in `data/fotos/galerie`, `data/fotos/orte` oder `data/fotos/blog` legen
-2. Im Ordner `main/`: `npm run bilder` – erzeugt automatisch schnelle WebP-Grössen
+2. Im Ordner `main/web/`: `npm run bilder` – erzeugt automatisch schnelle WebP-Grössen
 3. Den angezeigten Pfad (z. B. `/images/galerie-eigene/skilift`) in `data/media.json` eintragen
 
 ### 360° in vier Jahreszeiten
@@ -217,13 +217,13 @@ Die **5 Bilder im Karussell** stehen in `data/site.json` unter `hero.slides`.
 Der Rundblick zeigt denselben Ort in **Winter, Frühling, Sommer und Herbst**; beim Öffnen ist automatisch die aktuelle
 Jahreszeit ausgewählt. Gewählt wird über Bildkarten; weitere 360°-Ansichten einfach in `data/media.json` → `panoramas`
 ergänzen – sie erscheinen automatisch. Direktlink auf eine Ansicht: `/panorama?ansicht=sommer`. Die vier Panoramen sind **gerenderte Illustrationen** (keine Fotos), erzeugt mit
-`main/scripts/panorama_jahreszeiten.py`. Sie sind Platzhalter, bis eigene 360°-Fotos vorhanden sind.
+`main/web/scripts/panorama_jahreszeiten.py`. Sie sind Platzhalter, bis eigene 360°-Fotos vorhanden sind.
 
 ### Eigene 360°-Panoramen
 
 Tipp: dasselbe 360°-Foto vom selben Standort viermal im Jahr aufnehmen und die vier Einträge in `data/media.json` → `panoramas` ersetzen.
 
-Ein 360°-Foto im Format 2:1 (äquirektangular, so wie es die meisten 360°-Kameras und Handy-Apps speichern) als JPG nach `main/public/images/panorama/` kopieren und in `data/media.json` unter `panoramas` eintragen. Empfohlen: 6000 × 3000 Pixel, unter 8000 Pixel Breite (Handys).
+Ein 360°-Foto im Format 2:1 (äquirektangular, so wie es die meisten 360°-Kameras und Handy-Apps speichern) als JPG nach `main/web/public/images/panorama/` kopieren und in `data/media.json` unter `panoramas` eintragen. Empfohlen: 6000 × 3000 Pixel, unter 8000 Pixel Breite (Handys).
 
 ### YouTube-Videos
 
@@ -246,13 +246,24 @@ Vollständige Liste: [docs/01_skills-used/skills.txt](docs/01_skills-used/skills
 
 ## Tests
 
-Die Tests liegen in `tests/`, gestartet werden sie aus `main/`:
+Die Tests liegen in `tests/` und folgen dem **V-Modell nach ISTQB** – Einstieg für Einsteiger: [tests/README.md](tests/README.md).
+
+| Ordner | Teststufe | Werkzeug |
+|---|---|---|
+| `tests/00_test-management` | Test Plan, Abschlussbericht, Glossar (ISTQB, Agile, Scrum, Kanban), Fehlerbericht-Vorlage | – |
+| `tests/01_test-basis` | **MASTER_requirements.xlsx** (10 Anforderungen) + **MASTER_test-specification.xlsx** (manuelles Testen) | Excel |
+| `tests/02_component-testing` | Komponententest | node:test |
+| `tests/03_integration-testing` | Integrationstest | node:test |
+| `tests/04_system-testing` | Systemtest (Handy + Computer) | Playwright + axe |
+| `tests/05_acceptance-testing` | Abnahmetest der 10 Anforderungen, je unabhängig | pytest · Playwright · Selenium · Robot Framework · Gherkin |
 
 ```bash
-cd main
-npm test               # alles
-npm run test:unit      # Server, Inhalte, Sicherheit (node:test)
-npm run test:e2e       # echte Browser, Desktop + Handy (Playwright + axe)
+cd main/web
+npm test                    # Komponenten-, Integrations- und Systemtests
+npm run test:component      # nur Komponententests
+npm run test:integration    # nur Integrationstests
+npm run test:system         # nur Systemtests (echte Browser)
+npm run test:acceptance     # Abnahmetests mit allen 5 Werkzeugen (Python-Pakete siehe tests/05_acceptance-testing)
 ```
 
 Für die Browser-Tests einmalig `npx playwright install chromium` ausführen (oder Google Chrome installiert haben).
@@ -264,7 +275,7 @@ Externe Dienste (Fotos, Kartenbilder, Wetter, YouTube) werden in den Tests durch
 
 ```bash
 python -m pip install -r draft_requirements_python-3.11.9.txt
-cd main
+cd main/web
 python scripts/panorama_jahreszeiten.py public/images/panorama   # 360° Winter/Frühling/Sommer/Herbst
 python scripts/naturklaenge.py public/audio                       # Naturklänge (benötigt ffmpeg)
 python scripts/platzhalter_bilder.py public/images               # übrige Platzhalter

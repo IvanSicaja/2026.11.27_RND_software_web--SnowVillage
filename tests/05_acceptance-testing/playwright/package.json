@@ -1,0 +1,14 @@
+{
+  "name": "steinbach-acceptance-playwright",
+  "private": true,
+  "description": "Abnahmetests (REQ-01 … REQ-10) mit Playwright – unabhängig von allen anderen Tests.",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report results/html"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1"
+  }
+}

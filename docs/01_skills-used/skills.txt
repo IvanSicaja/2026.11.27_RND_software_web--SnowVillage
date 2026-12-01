@@ -41,7 +41,13 @@ SEO
 - Open Graph, Canonical, sitemap.xml, robots.txt, RSS-Feed, JSON-LD (schema.org)
 
 Testen
-- node:test (Unit- und Servertests)
+- node:test (Komponenten- und Integrationstests)
+- Testorganisation nach ISTQB CTFL: V-Modell (Component/Integration/System/Acceptance Testing), Test Plan, Test Completion Report,
+  Traceability Matrix, Defect Management; Agile/Scrum/Kanban-Begriffe (User Story, Definition of Done, WIP Limit)
+- Manuelles Testen mit Excel-Testspezifikation (openpyxl, Datenvalidierung, Formeln)
+- Abnahmetests mit 5 unabhängigen Werkzeugen: pytest + requests + BeautifulSoup, Playwright (JS), Selenium WebDriver + unittest,
+  Robot Framework + SeleniumLibrary, Gherkin/BDD mit behave + Playwright für Python
+- Reproduzierbare Testdaten (WEATHER_FIXTURE) und Mutationsprobe (absichtlicher Fehler muss von allen Werkzeugen gefunden werden)
 - Playwright (Browser-Tests, Desktop + Handy)
 - axe-core (automatische Barrierefreiheits-Prüfung)
 

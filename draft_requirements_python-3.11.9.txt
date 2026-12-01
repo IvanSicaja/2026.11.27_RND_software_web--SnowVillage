@@ -1,12 +1,23 @@
 # Python-Abhängigkeiten (Python 3.11.9) – nur für Hilfsskripte, NICHT für die Website selbst.
-# Die Website läuft mit Node.js; ihre Pakete stehen in main/package.json.
+# Die Website läuft mit Node.js; ihre Pakete stehen in main/web/package.json.
 #
-# Verwendet von: main/scripts/platzhalter_bilder.py      (Platzhalter-Bilder)
-#                main/scripts/panorama_jahreszeiten.py  (360°-Panoramen Winter/Frühling/Sommer/Herbst)
-#                main/scripts/naturklaenge.py          (Naturklänge, zusätzlich ffmpeg nötig)
+# Verwendet von: main/web/scripts/platzhalter_bilder.py      (Platzhalter-Bilder)
+#                main/web/scripts/panorama_jahreszeiten.py  (360°-Panoramen Winter/Frühling/Sommer/Herbst)
+#                main/web/scripts/naturklaenge.py          (Naturklänge, zusätzlich ffmpeg nötig)
 #
 # Installation:
 #   python -m pip install -r draft_requirements_python-3.11.9.txt
 
 Pillow>=11.0,<13
 numpy>=1.26,<3
+
+# Abnahmetests (tests/05_acceptance-testing) – jedes Werkzeug hat zusätzlich eine eigene requirements.txt im eigenen Ordner.
+pytest>=8
+requests>=2.31
+beautifulsoup4>=4.12
+selenium>=4.20
+robotframework>=7.0
+robotframework-seleniumlibrary>=6.5
+behave>=1.2.6
+playwright>=1.45
+openpyxl>=3.1        # nur für tests/01_test-basis/build_master_files.py

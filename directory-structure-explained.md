@@ -20,7 +20,7 @@
 │   │   │
 │   │   ├── 01_icons                                # Logo / Favicon als Quelldatei (logo.svg)
 │   │   ├── 02_figures                              # Screenshots (Handy, Wetter, 360°) + Übersicht der vier Jahreszeiten
-│   │   ├── 03_sounds                               # Beschreibung der 5 Naturklänge + Spektrogramme (Dateien: main/public/audio)
+│   │   ├── 03_sounds                               # Beschreibung der 5 Naturklänge + Spektrogramme (Dateien: main/web/public/audio)
 │   │   ├── 04_videos                               # Eigene Rohvideos vor dem Hochladen auf YouTube (aktuell leer)
 │   │   └── 05_ads                                  # Werbematerial: Teilen-Vorschaubild für Social Media (1200×630)
 │   └── 02_3d-modeling                              # 3D-Modelle (aktuell leer)
@@ -43,13 +43,15 @@
 │       │
 │       └── skills.txt                              # Liste aller Technologien und Fähigkeiten
 │
-├── main                                            # QUELLCODE DER WEBSITE (Node.js)
-│   ├── server.js                                   #   Einstiegspunkt – startet die Website ("npm start")
-│   ├── package.json                                #   Node.js-Pakete und Befehle
-│   ├── src/                                        #   Server: Seiten-Vorlagen, Inhalte, Sprachen (i18n.js), Karte, Wetter, KML-Import
-│   ├── locales/                                    #   Oberflächentexte in 8 Sprachen (Menü, Knöpfe, Wetter …)
-│   ├── public/                                     #   Ausgelieferte Dateien: CSS, JavaScript, Bilder, Panoramen, audio/ (Naturklänge)
-│   └── scripts/                                    #   Hilfsskripte: Karte importieren, Fotos umwandeln, 360° rendern, Naturklänge erzeugen
+├── main                                            # QUELLCODE – ein Unterordner pro Plattform
+│   │
+│   └── web                                         # WEBSITE (Node.js) – später z. B. auch main/mobile, main/desktop
+│       ├── server.js                               #   Einstiegspunkt – startet die Website ("npm start")
+│       ├── package.json                            #   Node.js-Pakete und Befehle (start, test:component … test:acceptance)
+│       ├── src/                                    #   Server: Seiten-Vorlagen, Inhalte, Sprachen (i18n.js), Karte, Wetter, KML-Import
+│       ├── locales/                                #   Oberflächentexte in 8 Sprachen (Menü, Knöpfe, Wetter …)
+│       ├── public/                                 #   Ausgelieferte Dateien: CSS, JavaScript, Bilder, Panoramen, audio/ (Naturklänge)
+│       └── scripts/                                #   Hilfsskripte: Karte importieren, Fotos umwandeln, 360° rendern, Naturklänge erzeugen
 │
 ├── models/                                         # KI-Modelle (in diesem Projekt nicht verwendet)
 │   │
@@ -60,12 +62,23 @@
 │
 ├── publish                                         # Fertige Versionen zum Veröffentlichen (z. B. ZIP für den Server)
 │
-├── tests                                           # Automatische Tests
-│   ├── unit/                                       #   Server-, Inhalts- und Sicherheitstests (node:test)
-│   ├── e2e/                                        #   Browser-Tests Desktop + Handy, Barrierefreiheit (Playwright + axe)
-│   ├── fixtures/                                   #   Beispieldateien für Tests (KML aus Google My Maps, GPX)
-│   ├── package.json                                #   Markiert die Tests als ES-Module (Pakete kommen aus main/)
-│   └── playwright.config.js                        #   Einstellungen der Browser-Tests
+├── tests                                           # TESTS nach dem V-Modell (ISTQB) – Einstieg: tests/README.md
+│   ├── README.md                                   #   20 % Grundlagen: 7 Grundsätze, V-Modell, Testprozess, alle Befehle
+│   ├── 00_test-management/                         #   Test Plan, Test Completion Report, Defect-Report-Vorlage, Glossar (ISTQB/Agile/Scrum/Kanban)
+│   ├── 01_test-basis/                              #   MASTER_requirements.xlsx (10 Anforderungen) + MASTER_test-specification.xlsx (manuell)
+│   ├── 02_component-testing/node-test/             #   Komponententests (node:test) + fixtures/ (KML, GPX)
+│   ├── 03_integration-testing/node-test/           #   Integrationstests: Server, Seiten, 8 Sprachen (node:test)
+│   ├── 04_system-testing/playwright/               #   Systemtests im Browser, Handy + Computer, Barrierefreiheit (Playwright + axe)
+│   ├── 05_acceptance-testing/                      #   Abnahmetests REQ-01…10, jedes Werkzeug unabhängig mit eigener Testspezifikation:
+│   │   ├── pytest/                                 #     HTTP-Ebene ohne Browser (Python)
+│   │   ├── playwright/                             #     Browser, JavaScript (eigenes npm-Projekt)
+│   │   ├── selenium/                               #     Browser, Python + unittest
+│   │   ├── robot-framework/                        #     Browser, Schlüsselwörter (SeleniumLibrary)
+│   │   ├── gherkin/                                #     BDD-Szenarien auf Deutsch (behave + Playwright für Python)
+│   │   ├── test-data/                              #     feste Wetterdaten für reproduzierbare Tests
+│   │   ├── start_server.py                         #     Website mit Testdaten starten (für manuelle Tests / einzelne Werkzeuge)
+│   │   └── run_all.py                              #     alle 5 Werkzeuge nacheinander ausführen
+│   └── package.json                                #   Markiert die Node-Tests als ES-Module (Pakete kommen aus main/web/)
 │
 └── viz/                                            # Visualisierungen
     │
@@ -80,18 +93,20 @@
 | Koordinaten des Dorfes (Wetter + Karte) | `data/site.json` → `location` |
 | Die 5 Bilder im Karussell ändern | `data/site.json` → `hero.slides` |
 | Kartenansichten (Satellit, Karte, Gelände) | `data/site.json` → `map.tiles` (erste = Standard) |
-| Routen & Aussichtspunkte ändern | Google My Maps → KML → in `main/`: `npm run karte -- datei.kml` |
+| Routen & Aussichtspunkte ändern | Google My Maps → KML → in `main/web/`: `npm run karte -- datei.kml` |
 | Texte, Kontakt, Öffnungszeiten ändern | `data/site.json` |
 | Bilder, Videos, Panoramen, Ausflugsziele ändern | `data/media.json` |
 | Einen Blog-Artikel schreiben | neue `.md`-Datei in `data/articles/` |
 | Einen Artikel übersetzen | gleiche Datei mit Sprachkürzel, z. B. `…-saisonstart.fr.md` |
 | Inhalte übersetzen | `data/translations/<sprache>.json` |
-| Menü-/Knopftexte einer Sprache | `main/locales/<sprache>.json` |
-| Eigene Fotos einbauen | `data/fotos/…` → in `main/` `npm run bilder` |
+| Neue Anforderung testen | `tests/01_test-basis/MASTER_requirements.xlsx` + Testfall in `MASTER_test-specification.xlsx` |
+| Manuell testen | `python tests/05_acceptance-testing/start_server.py` + Blatt „Test Cases“ |
+| Menü-/Knopftexte einer Sprache | `main/web/locales/<sprache>.json` |
+| Eigene Fotos einbauen | `data/fotos/…` → in `main/web/` `npm run bilder` |
 | Naturklang eines Bildes ändern | `data/site.json` → `hero.slides[…].sound` / `soundLabel` |
 | Dorfleben-Einträge | `data/site.json` → `village.items` (Startseite zeigt 3, `/dorfleben` alle) |
 | Bildausschnitt im Karussell (Hoch-/Querformat) | `data/site.json` → `hero.slides[…].fokus` / `srcHochformat` |
 | Die 5 Bilder / Text im Startbild | `data/site.json` → `hero.slides`, `intro.title` (Überschrift im Bild) |
-| Eigenes 360°-Foto einbauen | JPG nach `main/public/images/panorama/` + Eintrag in `data/media.json` |
-| Farben, Abstände, Ecken ändern | `main/public/css/style.css` (oben, Abschnitt `:root`) |
-| Seitenaufbau ändern | `main/src/views.js` |
+| Eigenes 360°-Foto einbauen | JPG nach `main/web/public/images/panorama/` + Eintrag in `data/media.json` |
+| Farben, Abstände, Ecken ändern | `main/web/public/css/style.css` (oben, Abschnitt `:root`) |
+| Seitenaufbau ändern | `main/web/src/views.js` |

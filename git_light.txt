@@ -52,16 +52,17 @@ git status
 git log --oneline
 
 git commit -m "
-v0.2.0 - .exe release | gamma
+v0.2.1
 
 ### TODOs / To Fix
 
 ### Fixed / Improved
 
 ### Added / New Features
-- added language switcher next to the menu button with Bosnian German English Chinese Russian Spanish French and Italian
-- redesigned weather section for desktop with focused today view and seven day columns
-- kept mobile weather layout completely unchanged
+- moved all main content into a new web folder for better multi platform structure
+- created clear ISTQB and V Model based testing folder structure
+- added master requirements and master test specification in Excel
+- prepared independent test setups for Pytest Gherkin Robot Framework Playwright and Selenium
 
 ### Additional Comment
 
