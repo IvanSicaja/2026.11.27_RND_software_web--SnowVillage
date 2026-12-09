@@ -1,6 +1,6 @@
 {
   "name": "dorf-website",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "private": true,
   "description": "Minimalistische Website für ein Skidorf – 360°-Panoramen, Galerie, Videos und Blog.",
   "type": "module",

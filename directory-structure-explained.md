@@ -43,9 +43,11 @@
 │       │
 │       └── skills.txt                              # Liste aller Technologien und Fähigkeiten
 │
-├── main                                            # QUELLCODE – ein Unterordner pro Plattform
+├── main                                            # QUELLCODE – ein Unterordner pro Plattform/Sprache
 │   │
-│   └── web                                         # WEBSITE (Node.js) – später z. B. auch main/mobile, main/desktop
+│   ├── python                                      # PC-Anwendung in Python (in diesem Projekt leer – nur Web)
+│   ├── csharp                                      # PC-Anwendung in C# (in diesem Projekt leer – nur Web)
+│   └── web                                         # WEBSITE (Node.js) – die ganze Anwendung dieses Projekts
 │       ├── server.js                               #   Einstiegspunkt – startet die Website ("npm start")
 │       ├── package.json                            #   Node.js-Pakete und Befehle (start, test:component … test:acceptance)
 │       ├── src/                                    #   Server: Seiten-Vorlagen, Inhalte, Sprachen (i18n.js), Karte, Wetter, KML-Import
@@ -60,7 +62,10 @@
 │
 ├── notebooks                                       # Jupyter-Notebooks (aktuell leer)
 │
-├── publish                                         # Fertige Versionen zum Veröffentlichen (z. B. ZIP für den Server)
+├── publish                                         # FERTIGE VERSIONEN zum Veröffentlichen – gleiche Aufteilung wie main/
+│   ├── python-windows                              # Windows-Version der Python-Anwendung (in diesem Projekt leer)
+│   ├── csharp-windows                              # Windows-Version der C#-Anwendung (in diesem Projekt leer)
+│   └── web                                         # Freigegebene Website-Versionen (z. B. ZIP für den Server)
 │
 ├── tests                                           # TESTS nach dem V-Modell (ISTQB) – Einstieg: tests/README.md
 │   ├── README.md                                   #   20 % Grundlagen: 7 Grundsätze, V-Modell, Testprozess, alle Befehle

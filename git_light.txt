@@ -52,17 +52,19 @@ git status
 git log --oneline
 
 git commit -m "
-v0.2.1
+v0.2.2
 
 ### TODOs / To Fix
 
 ### Fixed / Improved
 
 ### Added / New Features
-- moved all main content into a new web folder for better multi platform structure
-- created clear ISTQB and V Model based testing folder structure
-- added master requirements and master test specification in Excel
-- prepared independent test setups for Pytest Gherkin Robot Framework Playwright and Selenium
+- reorganized project into main and publish root folders
+- moved all web application files into main/web and publish/web
+- created empty python csharp python-windows and csharp-windows folders for future multi platform use
+- kept all existing functionality completely unchanged
+- thoroughly tested and maintained production level quality
+- created CLAUDE.md file
 
 ### Additional Comment
 

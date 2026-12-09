@@ -10,6 +10,17 @@ Minimalistisch, schnell, barrierefrei und **mobile first**. Schwarz-Weiss mit ru
 
 Welcher Ordner wofür ist: siehe [directory-structure-explained.md](directory-structure-explained.md).
 
+**Aufbau nach Plattform:** Quellcode liegt in `main/`, fertige Versionen in `publish/` – jeweils ein Unterordner pro Plattform.
+Dieses Projekt ist eine reine Website: alles liegt in `main/web/` (bzw. `publish/web/`); `main/python`, `main/csharp`,
+`publish/python-windows` und `publish/csharp-windows` bleiben für PC-Anwendungen anderer Projekte leer.
+
+```
+main/                 publish/
+├── python/  (leer)   ├── python-windows/  (leer)
+├── csharp/  (leer)   ├── csharp-windows/  (leer)
+└── web/     ← App    └── web/             ← freigegebene Website-Versionen
+```
+
 ## Starten
 
 Voraussetzung: Node.js 20 oder neuer. Alle Befehle im Ordner **`main/web/`** ausführen:

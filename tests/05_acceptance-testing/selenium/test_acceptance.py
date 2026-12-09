@@ -67,7 +67,16 @@ class AcceptanceTests(unittest.TestCase):
 
     def click(self, css):
         """Element sofort (ohne weiches Scrollen) in die Bildmitte holen, dann klicken."""
-        element = self.wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, css)))
+        self._click((By.CSS_SELECTOR, css))
+
+    def click_link(self, text):
+        """Link mit genau diesem Text sicher klicken (auch wenn er unterhalb des sichtbaren Bereichs liegt)."""
+        self._click((By.LINK_TEXT, text))
+
+    def _click(self, locator):
+        # Die Website scrollt weich (CSS scroll-behavior: smooth). Ein normaler Klick kann deshalb ins Leere gehen,
+        # wenn das Element knapp ausserhalb des Bildschirms liegt – darum zuerst sofort hinscrollen.
+        element = self.wait.until(EC.presence_of_element_located(locator))
         self.driver.execute_script("arguments[0].scrollIntoView({block: 'center', behavior: 'instant'})", element)
         self.wait.until(EC.element_to_be_clickable(element)).click()
 
@@ -166,7 +175,7 @@ class AcceptanceTests(unittest.TestCase):
         """SEL-09 · REQ-09: 4 Beiträge; „Saisonstart am 12. Dezember“ öffnet den Beitrag."""
         self.open("/blog")
         self.assertEqual(len(self.find_all(".article-card")), 4)
-        self.driver.find_element(By.LINK_TEXT, "Saisonstart am 12. Dezember").click()
+        self.click_link("Saisonstart am 12. Dezember")
         self.wait.until(EC.url_to_be(BASE_URL + "/blog/saisonstart"))
         self.assertEqual(self.find("h1").text, "Saisonstart am 12. Dezember")
 
@@ -175,7 +184,7 @@ class AcceptanceTests(unittest.TestCase):
         self.assertEqual(http_status("/gibt-es-nicht"), 404)
         self.open("/gibt-es-nicht")
         self.assertEqual(self.find("h1").text, "Diese Seite gibt es nicht.")
-        self.driver.find_element(By.LINK_TEXT, "Zur Startseite").click()
+        self.click_link("Zur Startseite")
         self.wait.until(EC.url_to_be(BASE_URL + "/"))
         self.assertEqual(self.find("h1").text, "Willkommen in Steinbach")
 

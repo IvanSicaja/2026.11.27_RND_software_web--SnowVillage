@@ -118,7 +118,7 @@ RF-09 Blog (REQ-09)
     [Tags]    REQ-09
     Seite Öffnen    /blog
     Page Should Contain Element    css:.article-card    limit=4
-    Click Link    Saisonstart am 12. Dezember
+    Sicher Klicken    link:Saisonstart am 12. Dezember
     Wait Until Location Is    ${BASE_URL}/blog/saisonstart
     Element Text Should Be    css:h1    Saisonstart am 12. Dezember
 
@@ -128,7 +128,7 @@ RF-10 Fehlerseite 404 (REQ-10)
     HTTP Status Sollte Sein    /gibt-es-nicht    404
     Seite Öffnen    /gibt-es-nicht
     Element Text Should Be    css:h1    Diese Seite gibt es nicht.
-    Click Link    Zur Startseite
+    Sicher Klicken    link:Zur Startseite
     Wait Until Location Is    ${BASE_URL}/
     Element Text Should Be    css:h1    Willkommen in Steinbach
 

@@ -1,12 +1,12 @@
-# Test Completion Report – Steinbach Website 2.1.0
+# Test Completion Report – Steinbach Website 2.1.1
 
 > Abschlussbericht nach ISTQB (früher „Test Summary Report“): Was wurde getestet, mit welchem Ergebnis, und ist die Software freigabebereit?
 
 | | |
 |---|---|
-| **Testobjekt** | Website `main/web`, Version 2.1.0 (8 Sprachen, Handy + Computer) |
-| **Zeitraum** | 30.11.2026 |
-| **Testumgebung** | Linux, Node.js 22, Python 3.13, Google Chrome 153 (headless); frische Installation aus der ZIP-Datei |
+| **Testobjekt** | Website `main/web`, Version 2.1.1 (8 Sprachen, Handy + Computer) |
+| **Zeitraum** | 30.11.2026 (Version 2.1.0) · 08.12.2026 (Version 2.1.1) |
+| **Testumgebung** | Linux, Node.js 22, Python 3.13, Google Chrome 158 (headless); frische Installation aus der ZIP-Datei |
 | **Testbasis** | `01_test-basis/MASTER_requirements.xlsx` (REQ-01 … REQ-10) |
 
 ## 1. Ergebnis je Teststufe
@@ -53,6 +53,8 @@ Ein Test ist nur gut, wenn er Fehler auch **findet**. Deshalb wurde absichtlich 
 |---|---|---|
 | 0 Fehler in der Website | – | 0 |
 
+**Version 2.1.1:** Mit Chrome 158 ist der sichtbare Bereich im unsichtbaren Modus (headless) kleiner. Dadurch lag ein Link knapp unter dem Bildrand, und SEL-09/RF-09 klickten wegen des weichen Scrollens ins Leere. Das war ein Fehler im **Testcode** (Klick ohne vorheriges Scrollen), nicht in der Website: Die Tests nutzen jetzt überall die Hilfe „sicher klicken“. Danach hat die Wiederholung (**Confirmation Testing**) bestanden, und alle anderen Tests haben als **Regression Testing** erneut bestanden.
+
 Beim Schreiben der Tests gab es nur Fehler im *Testcode selbst* (z. B. Klick während weichem Scrollen bei Selenium) – sie wurden sofort behoben und betreffen die Website nicht.
 
 ## 5. Abweichungen vom Test Plan
@@ -67,4 +69,4 @@ Beim Schreiben der Tests gab es nur Fehler im *Testcode selbst* (z. B. Klick wä
 | 0 offene Fehler Critical/Major | ✔ |
 | Alle automatisierten Tests grün (3 Durchläufe) | ✔ |
 
-**Empfehlung: Freigabe (Release) von Version 2.1.0.** Nächster Schritt: manuelle Testfälle TC-01 … TC-10 ausführen (Exploratory Testing einplanen).
+**Empfehlung: Freigabe (Release) von Version 2.1.1.** Nächster Schritt: manuelle Testfälle TC-01 … TC-10 ausführen (Exploratory Testing einplanen).
